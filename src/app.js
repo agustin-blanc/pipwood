@@ -1070,14 +1070,16 @@ $('setup').addEventListener('click', async () => {
 });
 const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 $('ios').hidden = !apple || standalone;
-// Compartir: el menú del teléfono; en una computadora sin ese menú, copia el link
+// Compartir: el menú del teléfono; si no hay, copia el link; si tampoco se puede, muestra el QR
 $('send').addEventListener('click', async () => {
   const url = document.querySelector('link[rel=canonical]').href, text = $('send').querySelector('span');
+  if (navigator.share) try {
+    return await navigator.share({ title: document.title, url });
+  } catch (e) { if (e.name === 'AbortError') return; }   // cerró el menú: no pasa nada
   try {
-    if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
     await navigator.clipboard.writeText(url);
     text.textContent = T.copied; setTimeout(() => { text.textContent = T.share; }, 1800);
-  } catch (e) {}                                      // canceló: no pasa nada
+  } catch (e) { if (!$('qr').open) panel($('qr')); }
 });
 $('code').addEventListener('click', () => panel($('qr')));
 $('langs').addEventListener('toggle', () => { if ($('langs').open) $('langs').scrollIntoView({ block: 'end', behavior: still.matches ? 'auto' : 'smooth' }); });

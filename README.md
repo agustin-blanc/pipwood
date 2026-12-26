@@ -17,7 +17,7 @@
 
 No dependencies. One WebGL fragment shader draws the table, the dice and the cup. Each number is drawn with `crypto.getRandomValues` before the roll starts, and the animation is planned to land on it. The knocks are synthesized on the device, with no audio files.
 
-Settings and history stay in the browser. There are no accounts, cookies or analytics. The lettering is loaded from Google Fonts.
+Settings and history stay in the browser. There are no accounts, cookies or analytics. Nothing is loaded from other sites.
 
 ## Run it
 
@@ -37,8 +37,8 @@ This writes the site to `dist/`. Serve that folder with any static server.
 | `src/sw.js` | Offline support |
 | `build.mjs` | Builds one page per language |
 
-To add a language, copy a block in `src/i18n.json`, translate it, draw its flag in `src/flags.json` and add its code to `src/start.js`.
+To add a language, copy a block in `src/i18n.json`, translate it and draw its flag in `src/flags.json`.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The lettering, `src/static/slab.woff`, is a subset of [Alfa Slab One](https://github.com/google/fonts/tree/main/ofl/alfaslabone) under the [SIL Open Font License](src/static/slab-license.txt).

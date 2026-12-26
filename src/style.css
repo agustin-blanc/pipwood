@@ -1,10 +1,12 @@
+/* Alfa Slab One recortada a letras latinas; con otro nombre porque así lo pide su licencia (slab-license.txt) */
+@font-face{font-family:"Pipwood Slab";src:url("/slab.woff?v={{v}}") format("woff");font-display:swap}
 #edge{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 :root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);color-scheme:light;--wood:#b5793f;--burn:#2b1206}
 *{box-sizing:border-box}
 html,body{height:100%;overscroll-behavior:none;touch-action:manipulation}
 /* iOS le da a la app instalada un alto que descuenta la barra de estado (WebKit 301108): se recupera acá */
 html.app{height:min(100lvh,calc(100% + var(--st)));overflow:hidden}
-body{position:relative;margin:0;overflow:hidden;background:var(--wood);color:var(--burn);font-family:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{position:relative;margin:0;overflow:hidden;background:var(--wood);color:var(--burn);font-family:"Pipwood Slab",Rockwell,"Roboto Slab",Georgia,serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 canvas{-webkit-touch-callout:none;position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 canvas:focus,dialog:focus{outline:none}
 canvas:focus-visible{outline:4px solid var(--burn);outline-offset:-8px}

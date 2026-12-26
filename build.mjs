@@ -41,9 +41,9 @@ for (const lang of langs) {
     icons: [192, 512].flatMap(n => [{ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any' }, { src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'maskable' }])
   }, null, 1));
 }
-write('app.js', app); write('style.css', css); write('start.js', fill(start, { langs: JSON.stringify(langs) }));
+write('app.js', app); write('style.css', fill(css, { v })); write('start.js', fill(start, { langs: JSON.stringify(langs) }));
 for (const f of statics) copyFileSync(new URL(`src/static/${f}`, import.meta.url), new URL(f, out));
-const files = [...langs.flatMap(l => [path(l), `${path(l)}manifest.webmanifest`]), `/app.js?v=${v}`, `/style.css?v=${v}`, `/start.js?v=${v}`, `/qr.svg?v=${v}`, '/icon-192.png', '/icon-180.png'];
+const files = [...langs.flatMap(l => [path(l), `${path(l)}manifest.webmanifest`]), `/app.js?v=${v}`, `/style.css?v=${v}`, `/start.js?v=${v}`, `/qr.svg?v=${v}`, `/slab.woff?v=${v}`, '/icon-192.png', '/icon-180.png'];
 write('sw.js', fill(read('sw.js'), { v, files: JSON.stringify(files) }));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${langs.map(l =>
@@ -53,7 +53,7 @@ write('_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 /sw.js
   Cache-Control: no-cache
 `);
