@@ -1,7 +1,7 @@
 #edge{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 :root{--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);color-scheme:light;--wood:#b5793f;--burn:#2b1206}
 *{box-sizing:border-box}
-html,body{height:100%;overscroll-behavior:none}
+html,body{height:100%;overscroll-behavior:none;touch-action:manipulation}
 /* iOS le da a la app instalada un alto que descuenta la barra de estado (WebKit 301108): se recupera acá */
 html.app{height:min(100lvh,calc(100% + var(--st)));overflow:hidden}
 body{position:relative;margin:0;overflow:hidden;background:var(--wood);color:var(--burn);font-family:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -12,7 +12,7 @@ canvas:focus-visible{outline:4px solid var(--burn);outline-offset:-8px}
 #ctl{position:absolute;right:calc(12px + var(--sr));top:38%;transform:translateY(-50%);display:grid;gap:14px}
 #ctl button{width:54px;height:54px;border:0;border-radius:50%;background:var(--burn);color:#f6e6cb;padding:0;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 0 rgba(255,222,170,.45)}
 #ctl button:active{transform:scale(.93)}
-#ctl button:disabled{opacity:.35;cursor:default;transform:none}
+#ctl button[aria-disabled=true]{opacity:.35;cursor:default;transform:none}
 #ctl #thaw{position:absolute;top:calc(100% + 14px);left:0;background:#0d3f57;color:#d8f2fd;-webkit-touch-callout:none}
 #ctl #thaw[hidden]{display:none}
 #thaw .lock{width:26px;height:26px;stroke-width:2.6;fill:none;stroke-linejoin:round}

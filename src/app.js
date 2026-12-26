@@ -509,7 +509,7 @@ function note(t = Date.now()) {
 }
 function holdFor(el, done, short) {                   // botón que solo actúa manteniéndolo apretado
   let timer = 0;
-  const begin = () => { if (el.disabled) return; clearTimeout(timer); el.classList.add('hold'); timer = setTimeout(() => { timer = 0; el.classList.remove('hold'); done(); }, 600); };
+  const begin = () => { if (isDead(el)) return; clearTimeout(timer); el.classList.add('hold'); timer = setTimeout(() => { timer = 0; el.classList.remove('hold'); done(); }, 600); };
   const stop = tell => { if (!timer) return; clearTimeout(timer); timer = 0; el.classList.remove('hold'); if (tell) short(); };
   const key = e => e.key === 'Enter' || e.key === ' ';
   el.addEventListener('pointerdown', e => { if (e.isPrimary && !e.button) begin(); });
@@ -860,13 +860,15 @@ function finish() {
 }
 
 // ---- Cantidad de dados ----
+// Apagado sin `disabled`: sobre un botón deshabilitado, el iPhone toma el doble toque como zoom
+const dead = (el, yes) => el.setAttribute('aria-disabled', !!yes), isDead = el => el.getAttribute('aria-disabled') === 'true';
 function lock() {
   const off = !!busy() || cup.down, b = $('hide');
-  more.disabled = off || dice.length >= MAX;
-  less.disabled = off || dice.length <= 1 || dice.every(d => d.ice);
-  b.disabled = !!busy(); b.setAttribute('aria-pressed', cup.on);
+  dead(more, off || dice.length >= MAX);
+  dead(less, off || dice.length <= 1 || dice.every(d => d.ice));
+  dead(b, !!busy()); b.setAttribute('aria-pressed', cup.on);
   b.setAttribute('aria-label', cup.down ? T.uncover : T.cup);
-  thaw.disabled = off; thaw.hidden = !dice.some(d => d.ice);
+  dead(thaw, off); thaw.hidden = !dice.some(d => d.ice);
   coach();
   if (thaw.hidden) { $('tip').classList.remove('on'); thaw.classList.remove('blink'); }
 }
@@ -925,6 +927,12 @@ try {
   lock();
   addEventListener('resize', size);
   new ResizeObserver(() => { if (cv.clientWidth !== W || cv.clientHeight !== Hh) size(); }).observe(cv);
+  let tap = 0;                                        // doble toque fuera de un botón activo: que no haga zoom
+  document.addEventListener('touchend', e => {
+    const now = e.timeStamp, live = e.target.closest('dialog, a, canvas, button:not([aria-disabled=true])');
+    if (!live && now - tap < 500 && e.cancelable) e.preventDefault();
+    tap = now;
+  }, { passive: false });
   addEventListener('scroll', () => scrollTo(0, 0));   // la página nunca se desplaza
   cv.addEventListener('webglcontextlost', e => e.preventDefault());
   cv.addEventListener('webglcontextrestored', () => { setup(); size(); });
@@ -977,6 +985,7 @@ try {
   cv.addEventListener('contextmenu', e => e.preventDefault());
   holdFor(thaw, melt, nudge);
   $('hide').addEventListener('click', e => {
+    if (busy()) return;
     if (cup.down) { e.detail ? toast(T.swipeCup, 2200) : reveal(); return; }
     cup.on = !cup.on; lock();
     if (cup.on && store('guia-cubilete') !== '1') welcome('cup');
