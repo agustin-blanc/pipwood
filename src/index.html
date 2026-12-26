@@ -48,7 +48,7 @@
 <p id="toast" role="status"></p>
 <div id="finger" aria-hidden="true" hidden></div>
 <div id="coach" hidden><p role="status"></p><div><span aria-hidden="true"></span><button id="skip" type="button">{{skip}}</button></div></div>
-<dialog id="about" aria-labelledby="aboutT">
+<dialog id="about" tabindex="-1" aria-labelledby="aboutT">
 <header><h1 id="aboutT">Pipwood</h1><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
 <p>{{lead}}</p>
 <div class="pair"><button id="send" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9.5h14V11h-1"/></svg><span>{{share}}</span></button><button id="code" type="button" aria-label="{{qr}}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2M17 20h3v-1"/></svg><span>QR</span></button></div>
@@ -65,12 +65,12 @@
 <details id="langs"><summary aria-label="{{language}}: {{name}}">{{flag}}<span>{{name}}</span><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary><nav aria-label="{{language}}">{{langs}}</nav></details>
 <footer><span>{{by}}</span><a href="https://github.com/agustin-blanc/pipwood" target="_blank" rel="noopener">{{code}}</a><a href="https://github.com/agustin-blanc/pipwood/issues" target="_blank" rel="noopener">{{report}}</a></footer>
 </dialog>
-<dialog id="qr" aria-label="{{qr}}">
+<dialog id="qr" tabindex="-1" aria-label="{{qr}}">
 <header><h2>Pipwood</h2><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
 <img src="/qr.svg?v={{v}}" width="280" height="280" alt="{{site}}">
 <p>{{qrHint}}</p>
 </dialog>
-<dialog id="log" aria-labelledby="logT">
+<dialog id="log" tabindex="-1" aria-labelledby="logT">
 <header><h2 id="logT">{{history}}</h2><button id="wipe" type="button" aria-label="{{eraseLabel}}"><span>{{erase}}</span></button><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
 <ol id="rows"></ol><p id="none">{{none}}</p>
 </dialog>

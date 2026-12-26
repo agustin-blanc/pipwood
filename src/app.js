@@ -861,6 +861,7 @@ function finish() {
 
 // ---- Cantidad de dados ----
 // Apagado sin `disabled`: sobre un botón deshabilitado, el iPhone toma el doble toque como zoom
+const panel = d => { d.showModal(); d.focus(); };          // el foco va al panel: si no, el iPhone recuadra la X
 const dead = (el, yes) => el.setAttribute('aria-disabled', !!yes), isDead = el => el.getAttribute('aria-disabled') === 'true';
 function lock() {
   const off = !!busy() || cup.down, b = $('hide');
@@ -991,12 +992,12 @@ try {
     if (cup.on && store('guia-cubilete') !== '1') welcome('cup');
   });
   let wipeT = 0;
-  holdFor($('wipe'), () => { past = []; store('tiradas', '[]'); list(); $('log').querySelector('.shut').focus(); }, () => {
+  holdFor($('wipe'), () => { past = []; store('tiradas', '[]'); list(); $('log').focus(); }, () => {
     const t = $('wipe').firstChild; t.textContent = T.hold;
     clearTimeout(wipeT); wipeT = setTimeout(() => { t.textContent = T.erase; }, 1600);
   });
-  $('past').addEventListener('click', () => { drop(); list(); $('log').showModal(); });
-  $('info').addEventListener('click', () => { drop(); $('about').showModal(); });
+  $('past').addEventListener('click', () => { drop(); list(); panel($('log')); });
+  $('info').addEventListener('click', () => { drop(); panel($('about')); });
   for (const d of [$('log'), $('about'), $('qr')]) {           // se cierran con la X o tocando afuera, si el toque también empezó afuera
     let out0 = false;
     const outside = e => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientY < b.top || e.clientX < b.left || e.clientX > b.right); };
@@ -1047,7 +1048,7 @@ $('send').addEventListener('click', async () => {
     text.textContent = T.copied; setTimeout(() => { text.textContent = T.share; }, 1800);
   } catch (e) {}                                      // canceló: no pasa nada
 });
-$('code').addEventListener('click', () => $('qr').showModal());
+$('code').addEventListener('click', () => panel($('qr')));
 $('langs').addEventListener('toggle', () => { if ($('langs').open) $('langs').scrollIntoView({ block: 'end', behavior: still.matches ? 'auto' : 'smooth' }); });
 for (const a of $('langs').querySelectorAll('a')) a.addEventListener('click', () => store('idioma', a.dataset.code));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

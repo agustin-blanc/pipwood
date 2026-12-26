@@ -6,7 +6,7 @@ html,body{height:100%;overscroll-behavior:none;touch-action:manipulation}
 html.app{height:min(100lvh,calc(100% + var(--st)));overflow:hidden}
 body{position:relative;margin:0;overflow:hidden;background:var(--wood);color:var(--burn);font-family:"Alfa Slab One",Rockwell,"Roboto Slab",Georgia,serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 canvas{-webkit-touch-callout:none;position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-canvas:focus{outline:none}
+canvas:focus,dialog:focus{outline:none}
 canvas:focus-visible{outline:4px solid var(--burn);outline-offset:-8px}
 #ctl[hidden]{display:none!important}
 #ctl{position:absolute;right:calc(12px + var(--sr));top:38%;transform:translateY(-50%);display:grid;gap:14px}
