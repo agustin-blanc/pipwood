@@ -32,11 +32,11 @@ canvas:focus-visible{outline:4px solid var(--burn);outline-offset:-8px}
 #top button:active{transform:scale(.93)}
 #top svg,dialog svg.x{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #top button:focus-visible,dialog button:focus-visible,dialog a:focus-visible{outline:3px solid #f6e6cb;outline-offset:2px}
-#hide[aria-pressed=true]{background:#f6e6cb;color:var(--burn)}
+#hide.on{background:#f6e6cb;color:var(--burn)}
 #toast{position:absolute;left:calc(12px + var(--sl));top:calc(12px + var(--st));max-width:calc(100% - 100px);margin:0;padding:10px 14px;border-radius:12px;background:var(--burn);color:#f6e6cb;font:600 15px/1.3 system-ui,sans-serif;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:none}
-#snd .off,#snd[aria-pressed=true] .on{display:none}
-#snd[aria-pressed=true] .off{display:inline}
+#snd .off,#snd.off .on{display:none}
+#snd.off .off{display:inline}
 @media (max-height:520px){#top{right:calc(82px + var(--sr))}}
 dialog{position:fixed;inset:auto 0 calc(-1*var(--gap,0px)) 0;width:100%;max-width:520px;max-height:82%;margin:0 auto;border:0;padding:16px 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--burn);color:#f6e6cb;overflow-y:auto;overscroll-behavior:contain}
 dialog[open]{animation:rise .22s ease-out}
@@ -44,10 +44,13 @@ dialog::backdrop{bottom:calc(-1*var(--gap,0px));background:rgba(20,8,2,.45)}
 @keyframes rise{from{transform:translateY(100%)}}
 dialog header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 dialog h1,dialog h2{flex:1;margin:0;font-weight:400;font-size:22px;line-height:1.1}
-#wipe{position:relative;overflow:hidden;height:44px;padding:0 14px!important;border-radius:22px;background:#5a3018;color:#f6e6cb;font:600 15px/1 system-ui,sans-serif}
-#wipe::before{content:"";position:absolute;inset:0;background:#b3402a;transform:scaleX(0);transform-origin:left;transition:transform .15s}
-#wipe.hold::before{transform:none;transition:transform .6s linear}
-#wipe span{position:relative}
+#wipe,#again{position:relative;overflow:hidden}
+#wipe{height:44px;padding:0 14px!important;border-radius:22px;background:#5a3018;color:#f6e6cb;font:600 15px/1 system-ui,sans-serif}
+#wipe::before,#again::before{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#b3402a;transition:width .15s}
+#again::before{background:#8a4f2b}
+/* con transform en vez de width, Chrome pinta la mesa de negro mientras dura */
+#wipe.hold::before,#again.hold::before{width:100%;transition:width .6s linear}
+#wipe span,#again span{position:relative}
 dialog .shut{width:44px;height:44px;background:none;color:inherit;display:grid;place-items:center}
 #log ol{list-style:none;margin:0;padding:0}
 #log li{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid #5a3018}

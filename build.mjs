@@ -22,11 +22,12 @@ const path = l => l === HOME ? '/' : `/${l}/`;
 const alternates = [...langs.map(l => [l, l]), ['x-default', HOME]].map(([h, l]) => `<link rel="alternate" hreflang="${h}" href="${SITE}${path(l)}">`).join('\n');
 const JS = ['rollOne', 'rollMany', 'freezeOne', 'freezeMany', 'release', 'hiddenOne', 'hiddenMany', 'peek', 'reveal', 'done', 'rollFirst', 'covered', 'swipeCup',
   'frozen', 'loose', 'sum', 'allLoose', 'no3d', 'mute', 'unmute', 'cup', 'uncover', 'hold', 'erase', 'share', 'copied'];
+const LOCALE = { ca: 'ca_ES', gl: 'gl_ES', eu: 'eu_ES', en: 'en_US', fr: 'fr_FR', it: 'it_IT', de: 'de_DE' };   // la vista previa pide idioma_PAÍS
 for (const lang of langs) {
   const t = texts[lang], url = SITE + path(lang), json = o => JSON.stringify(o).replace(/</g, '\\u003c');
   const vals = Object.fromEntries(Object.entries(t).map(([k, s]) => [k, esc(s)]));
   write(`.${path(lang)}index.html`, fill(page, {
-    ...vals, lang: t.tag, url, v, alternates, site: SITE, path: path(lang),
+    ...vals, lang: t.tag, locale: LOCALE[lang] || t.tag.replace('-', '_'), url, v, alternates, site: SITE, path: path(lang),
     redirect: lang === HOME ? `<script src="/start.js?v=${v}"></script>\n` : '',
     flag: flag(lang),
     langs: langs.map(l => `<a href="${path(l)}" lang="${texts[l].tag}" hreflang="${texts[l].tag}" data-code="${l}"${l === lang ? ' aria-current="page"' : ''}>${flag(l)}${texts[l].name}</a>`).join(''),
@@ -40,7 +41,7 @@ for (const lang of langs) {
     icons: [192, 512].flatMap(n => [{ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any' }, { src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'maskable' }])
   }, null, 1));
 }
-write('app.js', app); write('style.css', css); write('start.js', start);
+write('app.js', app); write('style.css', css); write('start.js', fill(start, { langs: JSON.stringify(langs) }));
 for (const f of statics) copyFileSync(new URL(`src/static/${f}`, import.meta.url), new URL(f, out));
 const files = [...langs.flatMap(l => [path(l), `${path(l)}manifest.webmanifest`]), `/app.js?v=${v}`, `/style.css?v=${v}`, `/start.js?v=${v}`, `/qr.svg?v=${v}`, '/icon-192.png', '/icon-180.png'];
 write('sw.js', fill(read('sw.js'), { v, files: JSON.stringify(files) }));

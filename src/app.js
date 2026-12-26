@@ -475,7 +475,7 @@ function chime(t, q) {                                   // agenda los golpes qu
 }
 function setMute(m) {
   muted = m; store('mudo', m ? '1' : '0');
-  $('snd').setAttribute('aria-pressed', m);
+  $('snd').classList.toggle('off', m);
   $('snd').setAttribute('aria-label', m ? T.unmute : T.mute);
   if (m && audio) audio.gain.gain.value = 0;
 }
@@ -691,6 +691,29 @@ function melt() {
   say(T.allLoose);
   report(); lock(); wake();
 }
+
+// ---- La mesa queda guardada: si la página se recarga, se sigue donde estaba ----
+const LASTS = 6 * 3600e3;                             // pasado ese rato sin tocarla, arranca limpia
+function save() {
+  const to = tween && tween.to;
+  store('mesa', JSON.stringify({ t: Date.now(), full, cup: [cup.on, cup.down, cup.when],
+    d: dice.map((d, i) => ({ val: d.val, ice: !!d.ice, rolled: !!d.rolled, p: to ? to[i] : d.p, q: d.q })) }));
+}
+function saved() {
+  try {
+    const m = JSON.parse(store('mesa')), nums = (a, n) => Array.isArray(a) && a.length === n && a.every(Number.isFinite);
+    const good = d => nums(d.p, 3) && nums(d.q, 4) && Math.hypot(...d.q) > .5 && (!d.rolled || [1, 2, 3, 4, 5, 6].includes(d.val));
+    if (store('guia') === '1' && Date.now() - m.t < LASTS && m.d.length > 0 && m.d.length <= MAX && m.d.every(good)) return m;
+  } catch (e) {}
+  return null;
+}
+function restore(m) {
+  dice = m.d.map(d => ({ ...d, q: unit(d.q), cold: d.ice ? 1 : 0 }));
+  const all = m.d.every(d => d.rolled), [on, down, when] = m.cup;
+  full = !!m.full && all;
+  Object.assign(cup, { on: !!on, down: !!down && full, when: +when || Date.now() });
+  cup.L = cup.down ? 0 : 1;
+}
 let tipT = 0;
 function nudge() {                                    // avisa dónde y cómo se descongela
   thaw.classList.remove('blink'); void thaw.offsetWidth; thaw.classList.add('blink');
@@ -867,11 +890,13 @@ function lock() {
   const off = !!busy() || cup.down, b = $('hide');
   dead(more, off || dice.length >= MAX);
   dead(less, off || dice.length <= 1 || dice.every(d => d.ice));
-  dead(b, !!busy()); b.setAttribute('aria-pressed', cup.on);
+  dead(b, !!busy()); b.classList.toggle('on', cup.on);
+  if (cup.down) b.removeAttribute('aria-pressed'); else b.setAttribute('aria-pressed', cup.on);
   b.setAttribute('aria-label', cup.down ? T.uncover : T.cup);
   dead(thaw, off); thaw.hidden = !dice.some(d => d.ice);
   coach();
   if (thaw.hidden) { $('tip').classList.remove('on'); thaw.classList.remove('blink'); }
+  if (!busy()) save();
 }
 function changed(c, to) {
   try { localStorage.setItem('dados', dice.length); } catch (e) {}
@@ -922,7 +947,10 @@ if (navigator.standalone) document.documentElement.classList.add('app');
 try {
   let n = 1;
   try { n = Math.min(MAX, Math.max(1, +localStorage.getItem('dados') || 1)); } catch (e) {}
-  setup(); size();
+  const before = saved();
+  setup();
+  if (before) { restore(before); n = dice.length; }
+  size();
   while (dice.length < n) add();
   if (tween) { settle(); view = tween.b; tween = null; }
   lock();
@@ -991,11 +1019,11 @@ try {
     cup.on = !cup.on; lock();
     if (cup.on && store('guia-cubilete') !== '1') welcome('cup');
   });
-  let wipeT = 0;
-  holdFor($('wipe'), () => { past = []; store('tiradas', '[]'); list(); $('log').focus(); }, () => {
-    const t = $('wipe').firstChild; t.textContent = T.hold;
-    clearTimeout(wipeT); wipeT = setTimeout(() => { t.textContent = T.erase; }, 1600);
-  });
+  const slowly = (el, done) => {                      // con un toque corto, el botón mismo avisa que hay que mantener
+    const t = el.firstChild, name = t.textContent; let timer = 0;
+    holdFor(el, done, () => { t.textContent = T.hold; clearTimeout(timer); timer = setTimeout(() => { t.textContent = name; }, 1600); });
+  };
+  slowly($('wipe'), () => { past = []; store('tiradas', '[]'); list(); $('log').focus(); });
   $('past').addEventListener('click', () => { drop(); list(); panel($('log')); });
   $('info').addEventListener('click', () => { drop(); panel($('about')); });
   for (const d of [$('log'), $('about'), $('qr')]) {           // se cierran con la X o tocando afuera, si el toque también empezó afuera
@@ -1005,8 +1033,9 @@ try {
     d.addEventListener('pointerdown', e => { out0 = outside(e); });
     d.addEventListener('click', e => { if (out0 && outside(e)) d.close(); out0 = false; });
   }
+  $('about').addEventListener('close', () => { $('langs').open = false; });
   $('skip').addEventListener('click', () => endTour(false));
-  $('again').addEventListener('click', () => {
+  slowly($('again'), () => {                          // suelta los congelados: que no sea por error
     $('about').close(); store('guia-cubilete', '0');
     if (cup.down) reveal();
     cup.on = false; if (!busy()) melt(); lock();
@@ -1025,7 +1054,9 @@ try {
   console.error(e);
   $('ctl').hidden = $('top').hidden = true;
   $('hint').textContent = T.no3d;
-  cv.addEventListener('click', () => { $('hint').textContent = ''; out.className = 'on one'; $('sum').textContent = $('say').textContent = d6(); });
+  const plain = () => { $('hint').textContent = ''; out.className = 'on one'; $('sum').textContent = $('say').textContent = d6(); };
+  cv.addEventListener('click', plain);
+  cv.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); plain(); } });
 }
 
 // ---- Instalar y funcionar sin internet ----
