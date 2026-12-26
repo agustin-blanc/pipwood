@@ -897,6 +897,7 @@ function remove() {
 }
 function size() {
   W = cv.clientWidth; Hh = cv.clientHeight;
+  document.documentElement.style.setProperty('--gap', Math.max(0, Hh - innerHeight) + 'px');   // lo que iOS deja afuera del alto
   const e = getComputedStyle($('edge'));
   edge = { t: parseFloat(e.paddingTop) || 0, r: parseFloat(e.paddingRight) || 0, b: parseFloat(e.paddingBottom) || 0, l: parseFloat(e.paddingLeft) || 0 };
   if (!W || !Hh) return;
@@ -913,6 +914,8 @@ function size() {
 const hit = e => dice.map(d => { const [x, y, k] = toPx(view, d.p); return [Math.hypot(e.clientX - x, e.clientY - y) / Math.max(44, 1.45 * k), d]; })
   .filter(a => a[0] < 1).sort((a, b) => a[0] - b[0]).map(a => a[1])[0];
 
+if (navigator.standalone) document.documentElement.classList.add('app');
+
 try {
   let n = 1;
   try { n = Math.min(MAX, Math.max(1, +localStorage.getItem('dados') || 1)); } catch (e) {}
@@ -921,6 +924,8 @@ try {
   if (tween) { settle(); view = tween.b; tween = null; }
   lock();
   addEventListener('resize', size);
+  new ResizeObserver(() => { if (cv.clientWidth !== W || cv.clientHeight !== Hh) size(); }).observe(cv);
+  addEventListener('scroll', () => scrollTo(0, 0));   // la página nunca se desplaza
   cv.addEventListener('webglcontextlost', e => e.preventDefault());
   cv.addEventListener('webglcontextrestored', () => { setup(); size(); });
   let spy = 0;                                        // espiar dura lo que dura el dedo apretado
