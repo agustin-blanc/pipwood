@@ -10,10 +10,10 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const fill = (tpl, vals) => tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => { if (!(k in vals)) throw Error(`falta {{${k}}}`); return vals[k]; });
 
 rmSync(out, { recursive: true, force: true });
-const texts = JSON.parse(read('i18n.json')), langs = Object.keys(texts);
+const texts = JSON.parse(read('i18n.json')), flags = JSON.parse(read('flags.json')), langs = Object.keys(texts);
 const page = read('index.html'), app = read('app.js'), css = read('style.css'), start = read('start.js');
 const statics = readdirSync(new URL('src/static/', import.meta.url));
-const hash = createHash('sha256').update(page + app + css + start + read('i18n.json') + read('sw.js'));
+const hash = createHash('sha256').update(page + app + css + start + read('i18n.json') + read('flags.json') + read('sw.js'));
 for (const f of statics) hash.update(readFileSync(new URL(`src/static/${f}`, import.meta.url)));
 const v = hash.digest('hex').slice(0, 10);
 const path = l => l === HOME ? '/' : `/${l}/`;
@@ -25,15 +25,15 @@ for (const lang of langs) {
   const t = texts[lang], url = SITE + path(lang), json = o => JSON.stringify(o).replace(/</g, '\\u003c');
   const vals = Object.fromEntries(Object.entries(t).map(([k, s]) => [k, esc(s)]));
   write(`.${path(lang)}index.html`, fill(page, {
-    ...vals, lang, url, v, alternates, site: SITE, path: path(lang),
+    ...vals, lang: t.tag, url, v, alternates, site: SITE, path: path(lang),
     redirect: lang === HOME ? `<script src="/start.js?v=${v}"></script>\n` : '',
-    langs: langs.map(l => `<a href="${path(l)}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="page"' : ''}>${texts[l].name}</a>`).join(''),
+    langs: langs.map(l => `<a href="${path(l)}" lang="${texts[l].tag}" hreflang="${texts[l].tag}" data-code="${l}"${l === lang ? ' aria-current="page"' : ''}><svg viewBox="0 0 21 14" aria-hidden="true">${flags[l]}</svg>${texts[l].name}</a>`).join(''),
     strings: json(Object.fromEntries(JS.map(k => [k, t[k]]))),
-    ld: json({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pipwood', url, description: t.desc, inLanguage: lang, image: `${SITE}/share.jpg`,
+    ld: json({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pipwood', url, description: t.desc, inLanguage: t.tag, image: `${SITE}/share.jpg`,
       applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } })
   }));
   write(`.${path(lang)}manifest.webmanifest`, JSON.stringify({
-    id: '/', name: `Pipwood · ${t.sub}`, short_name: 'Pipwood', description: t.desc, lang, start_url: path(lang), scope: '/',
+    id: '/', name: `Pipwood · ${t.sub}`, short_name: 'Pipwood', description: t.desc, lang: t.tag, start_url: path(lang), scope: '/',
     display: 'standalone', display_override: ['fullscreen', 'standalone'], background_color: '#b5793f', theme_color: '#b5793f', categories: ['games', 'utilities'],
     icons: [192, 512].flatMap(n => [{ src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any' }, { src: `/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'maskable' }])
   }, null, 1));

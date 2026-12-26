@@ -105,8 +105,9 @@ dialog .shut{width:44px;height:44px;background:none;color:inherit;display:grid;p
 #about #ios{margin:12px 0 0;font-size:15px}
 #about [hidden]{display:none}
 #setup{width:100%;min-height:48px;margin:0 0 10px;border-radius:24px;background:#5a3018;color:#f6e6cb;font:650 16px/1.2 system-ui,sans-serif}
-#langs{display:flex;flex-wrap:wrap;gap:0 18px;margin:8px 0 2px;font:500 15px/1.3 system-ui,sans-serif}
-#langs a{display:inline-flex;align-items:center;min-height:44px;color:#dcbf98}
-#langs a[aria-current]{color:#f6e6cb;font-weight:700;text-decoration:none}
+#langs{display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;gap:0 10px;margin:8px 0 2px;font:500 14px/1.25 system-ui,sans-serif}
+#langs svg{flex:none;width:21px;height:14px;margin-right:8px;border-radius:2.5px}
+#langs a{display:flex;align-items:center;min-height:44px;color:#dcbf98;text-decoration:none}
+#langs a[aria-current]{color:#f6e6cb;font-weight:700}
 #about footer{flex-wrap:wrap;gap:0 18px;border-top:1px solid #5a3018}
 #about footer span{flex:1 1 100%;padding-top:12px}

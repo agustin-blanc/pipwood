@@ -1024,6 +1024,6 @@ $('setup').addEventListener('click', async () => {
 });
 const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 $('ios').hidden = !apple || standalone;
-for (const a of $('langs').querySelectorAll('a')) a.addEventListener('click', () => store('idioma', a.lang));
+for (const a of $('langs').querySelectorAll('a')) a.addEventListener('click', () => store('idioma', a.dataset.code));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
