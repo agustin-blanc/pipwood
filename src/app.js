@@ -997,7 +997,7 @@ try {
   });
   $('past').addEventListener('click', () => { drop(); list(); $('log').showModal(); });
   $('info').addEventListener('click', () => { drop(); $('about').showModal(); });
-  for (const d of [$('log'), $('about')]) {           // se cierran con la X o tocando afuera, si el toque también empezó afuera
+  for (const d of [$('log'), $('about'), $('qr')]) {           // se cierran con la X o tocando afuera, si el toque también empezó afuera
     let out0 = false;
     const outside = e => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientY < b.top || e.clientX < b.left || e.clientX > b.right); };
     d.querySelector('.shut').addEventListener('click', () => d.close());
@@ -1038,6 +1038,17 @@ $('setup').addEventListener('click', async () => {
 });
 const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
 $('ios').hidden = !apple || standalone;
+// Compartir: el menú del teléfono; en una computadora sin ese menú, copia el link
+$('send').addEventListener('click', async () => {
+  const url = document.querySelector('link[rel=canonical]').href, text = $('send').querySelector('span');
+  try {
+    if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+    await navigator.clipboard.writeText(url);
+    text.textContent = T.copied; setTimeout(() => { text.textContent = T.share; }, 1800);
+  } catch (e) {}                                      // canceló: no pasa nada
+});
+$('code').addEventListener('click', () => $('qr').showModal());
+$('langs').addEventListener('toggle', () => { if ($('langs').open) $('langs').scrollIntoView({ block: 'end', behavior: still.matches ? 'auto' : 'smooth' }); });
 for (const a of $('langs').querySelectorAll('a')) a.addEventListener('click', () => store('idioma', a.dataset.code));
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }

@@ -16,18 +16,20 @@ const statics = readdirSync(new URL('src/static/', import.meta.url));
 const hash = createHash('sha256').update(page + app + css + start + read('i18n.json') + read('flags.json') + read('sw.js'));
 for (const f of statics) hash.update(readFileSync(new URL(`src/static/${f}`, import.meta.url)));
 const v = hash.digest('hex').slice(0, 10);
+const flag = l => `<svg class="flag" viewBox="0 0 21 14" aria-hidden="true">${flags[l]}</svg>`;
 const path = l => l === HOME ? '/' : `/${l}/`;
 
 const alternates = [...langs.map(l => [l, l]), ['x-default', HOME]].map(([h, l]) => `<link rel="alternate" hreflang="${h}" href="${SITE}${path(l)}">`).join('\n');
 const JS = ['rollOne', 'rollMany', 'freezeOne', 'freezeMany', 'release', 'hiddenOne', 'hiddenMany', 'peek', 'reveal', 'done', 'rollFirst', 'covered', 'swipeCup',
-  'frozen', 'loose', 'sum', 'allLoose', 'no3d', 'mute', 'unmute', 'cup', 'uncover', 'hold', 'erase'];
+  'frozen', 'loose', 'sum', 'allLoose', 'no3d', 'mute', 'unmute', 'cup', 'uncover', 'hold', 'erase', 'share', 'copied'];
 for (const lang of langs) {
   const t = texts[lang], url = SITE + path(lang), json = o => JSON.stringify(o).replace(/</g, '\\u003c');
   const vals = Object.fromEntries(Object.entries(t).map(([k, s]) => [k, esc(s)]));
   write(`.${path(lang)}index.html`, fill(page, {
     ...vals, lang: t.tag, url, v, alternates, site: SITE, path: path(lang),
     redirect: lang === HOME ? `<script src="/start.js?v=${v}"></script>\n` : '',
-    langs: langs.map(l => `<a href="${path(l)}" lang="${texts[l].tag}" hreflang="${texts[l].tag}" data-code="${l}"${l === lang ? ' aria-current="page"' : ''}><svg viewBox="0 0 21 14" aria-hidden="true">${flags[l]}</svg>${texts[l].name}</a>`).join(''),
+    flag: flag(lang),
+    langs: langs.map(l => `<a href="${path(l)}" lang="${texts[l].tag}" hreflang="${texts[l].tag}" data-code="${l}"${l === lang ? ' aria-current="page"' : ''}>${flag(l)}${texts[l].name}</a>`).join(''),
     strings: json(Object.fromEntries(JS.map(k => [k, t[k]]))),
     ld: json({ '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Pipwood', url, description: t.desc, inLanguage: t.tag, image: `${SITE}/share.jpg`,
       applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' } })
@@ -40,7 +42,7 @@ for (const lang of langs) {
 }
 write('app.js', app); write('style.css', css); write('start.js', start);
 for (const f of statics) copyFileSync(new URL(`src/static/${f}`, import.meta.url), new URL(f, out));
-const files = [...langs.flatMap(l => [path(l), `${path(l)}manifest.webmanifest`]), `/app.js?v=${v}`, `/style.css?v=${v}`, `/start.js?v=${v}`, '/icon-192.png', '/icon-180.png'];
+const files = [...langs.flatMap(l => [path(l), `${path(l)}manifest.webmanifest`]), `/app.js?v=${v}`, `/style.css?v=${v}`, `/start.js?v=${v}`, `/qr.svg?v=${v}`, '/icon-192.png', '/icon-180.png'];
 write('sw.js', fill(read('sw.js'), { v, files: JSON.stringify(files) }));
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${langs.map(l =>

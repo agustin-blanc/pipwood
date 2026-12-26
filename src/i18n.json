@@ -56,7 +56,11 @@
   "loose": "suelto",
   "sum": "Suma",
   "allLoose": "Todos los dados sueltos",
-  "no3d": "No cargó el dado 3D. Tocá igual para tirar"
+  "no3d": "No cargó el dado 3D. Tocá igual para tirar",
+  "share": "Compartir",
+  "copied": "Link copiado",
+  "qr": "Mostrar código QR",
+  "qrHint": "Que lo escaneen con la cámara y ya pueden jugar."
 },
 "es": {
   "name": "Español (España)",
@@ -115,7 +119,11 @@
   "loose": "suelto",
   "sum": "Suma",
   "allLoose": "Todos los dados sueltos",
-  "no3d": "No se ha cargado el dado 3D. Toca igualmente para tirar"
+  "no3d": "No se ha cargado el dado 3D. Toca igualmente para tirar",
+  "share": "Compartir",
+  "copied": "Enlace copiado",
+  "qr": "Mostrar código QR",
+  "qrHint": "Que lo escaneen con la cámara y ya pueden jugar."
 },
 "ca": {
   "name": "Català",
@@ -174,7 +182,11 @@
   "loose": "lliure",
   "sum": "Suma",
   "allLoose": "Tots els daus lliures",
-  "no3d": "El dau 3D no s’ha carregat. Toca igualment per tirar"
+  "no3d": "El dau 3D no s’ha carregat. Toca igualment per tirar",
+  "share": "Comparteix",
+  "copied": "Enllaç copiat",
+  "qr": "Mostra el codi QR",
+  "qrHint": "Que l’escanegin amb la càmera i ja poden jugar."
 },
 "en": {
   "name": "English",
@@ -233,9 +245,76 @@
   "loose": "released",
   "sum": "Total",
   "allLoose": "All dice released",
-  "no3d": "The 3D die did not load. Tap anyway to roll"
+  "no3d": "The 3D die did not load. Tap anyway to roll",
+  "share": "Share",
+  "copied": "Link copied",
+  "qr": "Show QR code",
+  "qrHint": "Have them scan it with their camera and start playing."
 },
 "pt": {
+  "name": "Português (Portugal)",
+  "tag": "pt-PT",
+  "title": "Pipwood · Dados 3D para lançar online",
+  "desc": "Lança de 1 a 6 dados 3D sobre uma mesa de madeira. Congela os que quiseres, esconde-os debaixo de um copo e vê a soma. Grátis, sem anúncios e sem internet.",
+  "sub": "Dados 3D",
+  "lead": "Dados 3D sobre uma mesa de madeira, para qualquer jogo. Grátis e sem anúncios.",
+  "roll": "Lançar os dados",
+  "add": "Adicionar um dado",
+  "remove": "Remover um dado",
+  "thaw": "Descongelar todos os dados: mantém premido",
+  "hold": "Mantém premido",
+  "mute": "Silenciar",
+  "unmute": "Ativar o som",
+  "history": "Últimos lançamentos",
+  "cup": "Copo: lançar tapado",
+  "uncover": "Destapar os dados",
+  "info": "Informações",
+  "close": "Fechar",
+  "skip": "Saltar",
+  "tap": "Tocar",
+  "tapDo": "Lança os dados",
+  "holdDie": "Manter um dado premido",
+  "holdDieDo": "Congela ou solta o dado",
+  "holdLock": "Manter o cadeado premido",
+  "holdLockDo": "Solta todos",
+  "cupHold": "Com o copo, manter premido",
+  "cupHoldDo": "Espreita sem mostrar",
+  "cupSwipe": "Com o copo, deslizar",
+  "cupSwipeDo": "Destapa os dados",
+  "again": "Rever as boas-vindas",
+  "install": "Instalar neste dispositivo",
+  "installIos": "Para instalar no iPhone ou iPad: Partilhar e depois Adicionar ao ecrã principal.",
+  "by": "Feito por Agustín",
+  "code": "Código",
+  "report": "Comunicar um problema",
+  "language": "Idioma",
+  "erase": "Apagar",
+  "eraseLabel": "Apagar o histórico: mantém premido",
+  "none": "Ainda não há lançamentos. Os próximos dez aparecem aqui.",
+  "rollOne": "Toca no dado para o lançar",
+  "rollMany": "Toca nos dados para os lançar",
+  "freezeOne": "Mantém-no premido para o congelar",
+  "freezeMany": "Mantém um dado premido para o congelar",
+  "release": "Mais uma vez, para o soltar",
+  "hiddenOne": "Toca no dado: agora sai tapado",
+  "hiddenMany": "Toca nos dados: agora saem tapados",
+  "peek": "Mantém premido para espreitar",
+  "reveal": "Desliza para destapar",
+  "done": "Está pronto!",
+  "rollFirst": "Primeiro lança, depois congela",
+  "covered": "Mantém premido para espreitar, desliza para destapar",
+  "swipeCup": "Desliza o copo para destapar",
+  "frozen": "congelado",
+  "loose": "solto",
+  "sum": "Soma",
+  "allLoose": "Todos os dados soltos",
+  "no3d": "O dado 3D não carregou. Toca na mesma para lançar",
+  "share": "Partilhar",
+  "copied": "Ligação copiada",
+  "qr": "Mostrar código QR",
+  "qrHint": "Basta lerem o código com a câmara para começar a jogar."
+},
+"pt-br": {
   "name": "Português (Brasil)",
   "tag": "pt-BR",
   "title": "Pipwood · Dados 3D para lançar online",
@@ -292,7 +371,11 @@
   "loose": "solto",
   "sum": "Soma",
   "allLoose": "Todos os dados soltos",
-  "no3d": "O dado 3D não carregou. Toque mesmo assim para lançar"
+  "no3d": "O dado 3D não carregou. Toque mesmo assim para lançar",
+  "share": "Compartilhar",
+  "copied": "Link copiado",
+  "qr": "Mostrar QR code",
+  "qrHint": "É só escanear com a câmera para começar a jogar."
 },
 "fr": {
   "name": "Français",
@@ -351,7 +434,11 @@
   "loose": "libre",
   "sum": "Total",
   "allLoose": "Tous les dés sont libres",
-  "no3d": "Le dé 3D n’a pas chargé. Touchez quand même pour lancer"
+  "no3d": "Le dé 3D n’a pas chargé. Touchez quand même pour lancer",
+  "share": "Partager",
+  "copied": "Lien copié",
+  "qr": "Afficher le code QR",
+  "qrHint": "Il suffit de le scanner avec l’appareil photo pour jouer."
 },
 "it": {
   "name": "Italiano",
@@ -410,7 +497,11 @@
   "loose": "sbloccato",
   "sum": "Somma",
   "allLoose": "Tutti i dadi sbloccati",
-  "no3d": "Il dado 3D non si è caricato. Tocca comunque per lanciare"
+  "no3d": "Il dado 3D non si è caricato. Tocca comunque per lanciare",
+  "share": "Condividi",
+  "copied": "Link copiato",
+  "qr": "Mostra il codice QR",
+  "qrHint": "Basta inquadrarlo con la fotocamera per giocare."
 },
 "de": {
   "name": "Deutsch",
@@ -469,6 +560,10 @@
   "loose": "gelöst",
   "sum": "Summe",
   "allLoose": "Alle Würfel gelöst",
-  "no3d": "Der 3D-Würfel wurde nicht geladen. Tippe trotzdem, um zu würfeln"
+  "no3d": "Der 3D-Würfel wurde nicht geladen. Tippe trotzdem, um zu würfeln",
+  "share": "Teilen",
+  "copied": "Link kopiert",
+  "qr": "QR-Code zeigen",
+  "qrHint": "Einfach mit der Kamera scannen und losspielen."
 }
 }
