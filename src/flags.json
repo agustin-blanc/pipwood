@@ -2,6 +2,8 @@
   "es-ar": "<path fill=\"#74acdf\" d=\"M0 0h21v14H0z\"/><path fill=\"#fff\" d=\"M0 4.67h21v4.66H0z\"/><circle cx=\"10.5\" cy=\"7\" r=\"1.5\" fill=\"#f6b40e\"/>",
   "es": "<path fill=\"#c60b1e\" d=\"M0 0h21v14H0z\"/><path fill=\"#ffc400\" d=\"M0 3.5h21v7H0z\"/><path fill=\"#ad1519\" d=\"M4.6 5.3h2.6v2.3a1.3 1.3 0 0 1-2.6 0z\"/>",
   "ca": "<path fill=\"#fcdd09\" d=\"M0 0h21v14H0z\"/><path stroke=\"#da121a\" stroke-width=\"1.556\" d=\"M0 2.33h21M0 5.44h21M0 8.56h21M0 11.67h21\"/>",
+  "gl": "<path fill=\"#fff\" d=\"M0 0h21v14H0z\"/><path stroke=\"#0a9bdc\" stroke-width=\"3.6\" d=\"M-3-2l27 18\"/>",
+  "eu": "<path fill=\"#d52b1e\" d=\"M0 0h21v14H0z\"/><path stroke=\"#009b48\" stroke-width=\"2\" d=\"M0 0l21 14M21 0L0 14\"/><path stroke=\"#fff\" stroke-width=\"2\" d=\"M10.5 0v14M0 7h21\"/>",
   "en": "<path fill=\"#012169\" d=\"M0 0h21v14H0z\"/><path stroke=\"#fff\" stroke-width=\"2.8\" d=\"M0 0l21 14M21 0L0 14\"/><path stroke=\"#c8102e\" stroke-width=\"1.1\" d=\"M0 0l21 14M21 0L0 14\"/><path stroke=\"#fff\" stroke-width=\"4.6\" d=\"M10.5 0v14M0 7h21\"/><path stroke=\"#c8102e\" stroke-width=\"2.7\" d=\"M10.5 0v14M0 7h21\"/>",
   "pt": "<path fill=\"#da291c\" d=\"M0 0h21v14H0z\"/><path fill=\"#046a38\" d=\"M0 0h8.4v14H0z\"/><circle cx=\"8.4\" cy=\"7\" r=\"2.6\" fill=\"#ffe900\"/><path fill=\"#fff\" stroke=\"#da291c\" stroke-width=\".7\" d=\"M7.2 5.7h2.4v1.7a1.2 1.2 0 0 1-2.4 0z\"/>",
   "pt-br": "<path fill=\"#009739\" d=\"M0 0h21v14H0z\"/><path fill=\"#fedd00\" d=\"M10.5 1.5L19 7l-8.5 5.5L2 7z\"/><circle cx=\"10.5\" cy=\"7\" r=\"2.7\" fill=\"#012169\"/>",

@@ -11,7 +11,7 @@
 - Cover the roll with a dice cup, hold to peek, swipe to uncover.
 - See each number, the total and the last ten rolls.
 - Share it from the phone's own menu, or show a QR code to people at the table.
-- In Spanish (Argentina and Spain), Catalan, English, Portuguese (Portugal and Brazil), French, Italian and German.
+- In Spanish (Argentina and Spain), Catalan, Galician, Basque, English, Portuguese (Portugal and Brazil), French, Italian and German.
 
 ## How it works
 
