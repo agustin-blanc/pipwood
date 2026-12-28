@@ -34,26 +34,32 @@ canvas:focus-visible{outline:4px solid var(--burn);outline-offset:-8px}
 #top button:active{transform:scale(.93)}
 #top svg,dialog svg.x{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #top button:focus-visible,dialog button:focus-visible,dialog a:focus-visible{outline:3px solid #f6e6cb;outline-offset:2px}
-#hide.on{background:#f6e6cb;color:var(--burn)}
+#hide.on,#tally.on{background:#f6e6cb;color:var(--burn)}
 #toast{position:absolute;left:calc(12px + var(--sl));top:calc(12px + var(--st));max-width:calc(100% - 100px);margin:0;padding:10px 14px;border-radius:12px;background:var(--burn);color:#f6e6cb;font:600 15px/1.3 system-ui,sans-serif;pointer-events:none;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:none}
 #snd .off,#snd.off .on{display:none}
 #snd.off .off{display:inline}
 @media (max-height:520px){#top{right:calc(82px + var(--sr))}}
 /* --h es el alto de la mesa: iOS cambia por su cuenta el de la ventana, y con él el panel quedaba cortado abajo */
-dialog{position:fixed;inset:auto 0 calc(100% - var(--h,100%)) 0;width:100%;max-width:520px;max-height:calc(var(--h,100%) - var(--st) - 48px);margin:0 auto;border:0;padding:16px 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--burn);color:#f6e6cb;overflow-y:auto;overscroll-behavior:contain}
+dialog{position:fixed;inset:auto 0 calc(100% - var(--h,100%)) 0;width:100%;max-width:520px;max-height:calc(var(--h,100%) - var(--st) - 48px);margin:0 auto;border:0;padding:0 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--burn);color:#f6e6cb;overflow:hidden auto;overscroll-behavior:contain}
 dialog[open]{animation:rise .22s ease-out}
-dialog::backdrop{bottom:calc(100% - var(--h,100%));background:rgba(20,8,2,.45)}
+dialog::backdrop{bottom:calc(100% - var(--h,100%));background:rgba(20,8,2,.45);opacity:var(--dim,1);transition:opacity .15s}
 @keyframes rise{from{transform:translateY(100%)}}
-dialog header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+/* Parte fija de arriba, con la rayita que avisa que el panel se desliza para cerrar */
+.fix{position:sticky;top:0;z-index:3;display:flow-root;background:var(--burn);touch-action:none}
+dialog header{position:relative;display:flex;align-items:center;gap:10px;padding-top:18px;background:var(--burn);touch-action:none}
+dialog header::before{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:#8a5a37}
+.fits,.fits *{touch-action:none}
+#log .fix{padding-bottom:6px}
 dialog h1,dialog h2{flex:1;margin:0;font-weight:400;font-size:22px;line-height:1.1}
-#wipe,#again{position:relative;overflow:hidden}
-#wipe{height:44px;padding:0 14px!important;border-radius:22px;background:#5a3018;color:#f6e6cb;font:600 15px/1 system-ui,sans-serif}
-#wipe::before,#again::before{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#b3402a;transition:width .15s}
+#wipe,#again,#end{position:relative;overflow:hidden}
+#wipe,#end{height:44px;padding:0 14px!important;border-radius:22px;background:#5a3018;color:#f6e6cb;font:600 15px/1 system-ui,sans-serif}
+#wipe::before,#again::before,#end::before{content:"";position:absolute;inset:0 auto 0 0;width:0;background:#b3402a;transition:width .15s}
 #again::before{background:#8a4f2b}
 /* con transform en vez de width, Chrome pinta la mesa de negro mientras dura */
 #wipe.hold::before,#again.hold::before{width:100%;transition:width .6s linear}
-#wipe span,#again span{position:relative}
+#end.hold::before{width:100%;transition:width 1.5s linear}
+#wipe span,#again span,#end span{position:relative}
 dialog .shut{width:44px;height:44px;background:none;color:inherit;display:grid;place-items:center}
 #log ol{list-style:none;margin:0;padding:0}
 #log li{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid #5a3018}
@@ -129,3 +135,112 @@ dialog .shut{width:44px;height:44px;background:none;color:inherit;display:grid;p
 #langs a[aria-current]{color:#f6e6cb;font-weight:700}
 #about footer{flex-wrap:wrap;gap:0 18px;border-top:1px solid #5a3018}
 #about footer span{flex:1 1 100%;padding-top:12px}
+#about .fix{padding-bottom:16px}
+#about .fix p{margin:4px 0 12px}
+#about .pair{margin:0}
+/* acostado no hay alto: queda fijo solo el título */
+@media (max-height:520px) and (orientation:landscape){.fix{display:contents}dialog header{position:sticky;top:0;z-index:3}#about .pair{margin-bottom:16px}}
+/* Anotador */
+.pill{min-height:44px;padding:0 16px!important;border-radius:22px;background:#5a3018;color:#f6e6cb;font:600 15px/1.1 system-ui,sans-serif}
+dialog button[aria-disabled=true]{opacity:.35;cursor:default}
+#score [hidden]{display:none!important}
+.bar{display:flex;gap:8px;padding:8px 0 10px}
+#game{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px!important;border-radius:24px;background:#3d1d0d;color:#f6e6cb;font:650 16px/1.15 system-ui,sans-serif;text-align:left}
+#game .down{width:20px;height:20px;margin-left:auto;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#game[aria-expanded=true] .down{transform:rotate(180deg)}
+.bar .pill{min-height:48px;border-radius:24px}
+#team{width:48px;padding:0!important;flex:none;display:grid;place-items:center}
+#games p{margin:4px 0 10px;font:500 15px/1.35 system-ui,sans-serif;color:#dcbf98}
+#games div{display:flex;align-items:center;gap:10px;border-top:1px solid #5a3018}
+#games [data-go]{flex:1;min-height:56px;padding:6px 0;background:none;color:#f6e6cb;text-align:left}
+#games b{display:block;font:650 16px/1.2 system-ui,sans-serif}
+#games small{display:block;margin-top:2px;font:500 14px/1.2 system-ui,sans-serif;color:#dcbf98}
+#games [aria-current] b::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:#f6e6cb;vertical-align:1px}
+#sheet table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font:600 16px/1 system-ui,sans-serif}
+#sheet th,#sheet td{padding:0;font-weight:600}
+#sheet thead{position:sticky;top:var(--fix,0);z-index:2;background:var(--burn);touch-action:none}
+#sheet tr>:first-child{width:30px;text-align:left;color:#dcbf98;font-size:14px}
+#sheet.cat tr>:first-child{width:104px;color:#f6e6cb;font-size:14px}
+#sheet td button{width:100%;height:40px;background:none;color:#f6e6cb;font:600 16px/1 system-ui,sans-serif}
+#sheet.sum tbody th{height:40px}
+#sheet tbody tr>*{border-top:1px solid #5a3018}
+#sheet.cat td+td,#sheet.sum tbody td{border-left:1px solid #43210f}
+#sheet td s{display:inline-block;width:16px;height:2px;border-radius:1px;background:#a77b55;vertical-align:middle}
+#sheet.cat tbody th{height:40px;white-space:nowrap}
+#sheet.cat tbody th span{display:inline-block;vertical-align:middle}
+#sheet.cat tbody th svg{display:block;width:26px;height:26px}
+#sheet.cat tbody th{position:relative}
+#sheet.cat i{position:absolute;right:4px;top:50%;transform:translateY(-50%);padding:4px;min-width:20px;text-align:center;border-radius:7px;background:#f6e6cb;color:var(--burn);font:700 14px/1 system-ui,sans-serif}
+#sheet.cat .hot td button:empty{box-shadow:inset 0 0 0 1.5px #8a5a37;border-radius:9px}
+.who{display:block;width:100%;background:none;color:#f6e6cb}
+.who span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 3px 3px;font:600 14px/1.2 system-ui,sans-serif;color:#dcbf98}
+.who b{display:inline-block;min-width:34px;margin-bottom:6px;padding:4px 7px 5px;border-radius:10px;font:400 20px/1 "Pipwood Slab",Rockwell,"Roboto Slab",Georgia,serif}
+.who.lead b,.life.lead>b{background:#f6e6cb;color:var(--burn)}
+.p5 .who span,.p6 .who span{font-size:13px}
+.tier th .who{overflow:visible}
+.tier th .who span{position:relative;left:50%;width:max-content;max-width:calc(200% - 6px);padding:4px 0 20px;transform:translateX(-50%);font-size:13px}
+.tier th:nth-child(odd) .who span{padding:20px 0 4px}
+.p5 .who b,.p6 .who b{padding:4px 3px 5px;font-size:15px}
+#sheet.p5 td button,#sheet.p6 td button{font-size:14px}
+#sheet.p6.cat tr>:first-child,#sheet.p5.cat tr>:first-child{width:92px;font-size:13px}
+#sheet .new td{padding:0 3px 8px}
+#sheet .new button{height:44px;border-radius:14px;background:#5a3018;display:grid;place-items:center}
+#sheet svg,#team svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#sheet.cat tbody th svg{stroke:none}
+.life{display:flex;align-items:center;gap:8px;min-height:60px;border-top:1px solid #5a3018}
+.life .who{flex:0 1 auto;width:auto;min-width:44px;min-height:44px;text-align:left}
+.life>div{flex:none;margin-left:auto}
+.start{display:flex;align-items:center;gap:6px;min-height:60px;border-top:1px solid #5a3018;font:600 15px/1.2 system-ui,sans-serif;color:#dcbf98}
+.start span{flex:1}
+.start b{min-width:34px;text-align:center;font:400 22px/1 "Pipwood Slab",Rockwell,"Roboto Slab",Georgia,serif;color:#f6e6cb}
+.start .pill{width:48px;padding:0!important;display:grid;place-items:center}
+.l4 .life div button{width:41px}
+.l5 .life div button{width:36px}
+.l6 .life div button{width:32px}
+.l5 .life div svg,.l6 .life div svg{width:26px!important;height:26px!important}
+@media (max-width:360px){.l4 .life div button{width:36px}.l5 .life,.l6 .life{flex-wrap:wrap;gap:0 8px;padding:6px 0}.l5 .life .who,.l6 .life .who{max-width:70%}.l5 .life>b,.l6 .life>b{margin-left:auto}.l5 .life>div,.l6 .life>div{order:3;width:100%;justify-content:flex-end;padding:0}.l5 .life div button,.l6 .life div button{width:42px;height:42px}}
+.life .who span{padding:0;font-size:16px;color:#f6e6cb}
+.life div{display:flex}
+.life div button{width:46px;height:48px;background:none;color:#8a5a37;display:grid;place-items:center}
+.life div svg{width:30px!important;height:30px!important;stroke-width:1.8!important}
+.life .full{color:#f6e6cb}
+#sheet .life .full svg{fill:currentColor}
+.life>b{min-width:36px;padding:5px 8px 6px;border-radius:10px;font-weight:400;font-size:22px;line-height:1;text-align:center}
+.life.gone .who span,.life.gone>b{color:#8a5a37}
+#rules h3{margin:6px 0 4px;font:600 15px/1.3 system-ui,sans-serif;color:#dcbf98}
+#law{list-style:none;margin:0;padding:0 0 6px;font:500 16px/1.4 system-ui,sans-serif}
+#law li{padding:10px 0;border-top:1px solid #5a3018}
+#pad{padding-top:8px}
+.opts{display:flex;gap:8px}
+.opts button{flex:1;min-width:0;min-height:60px;border-radius:16px;background:#5a3018;color:#f6e6cb}
+.opts b{display:block;font:400 22px/1 "Pipwood Slab",Rockwell,"Roboto Slab",Georgia,serif}
+.opts small{display:block;margin-top:5px;font:600 13px/1 system-ui,sans-serif}
+.opts .best,.main{background:#f6e6cb!important;color:var(--burn)!important}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .pill{flex:1;min-height:50px;border-radius:25px;font-size:16px}
+#typed{display:block;padding:0 0 10px;text-align:center;font-size:40px;line-height:1.1}
+#typed.dim{color:#8a5a37}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums button{min-height:52px;border-radius:16px;background:#3d1d0d;color:#f6e6cb;font:600 22px/1 system-ui,sans-serif;display:grid;place-items:center}
+@media (max-height:520px){
+  #typed{padding-bottom:6px;font-size:30px}
+  .nums{gap:6px}
+  .nums button{min-height:42px}
+}
+@media (max-height:520px) and (orientation:landscape){.nums{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:360px){#game{gap:4px;padding:4px 12px!important;font-size:15px}}
+/* Jugadores: arriba, para que el teclado no lo tape */
+#who{inset:0 0 auto 0;max-height:100%;padding:var(--st) 16px 16px;border-radius:0 0 20px 20px}
+#who[open]{animation:fall .22s ease-out}
+@keyframes fall{from{transform:translateY(-100%)}}
+@media (prefers-reduced-motion:reduce){#who[open]{animation:none}}
+#who header{padding-top:10px}
+#who header::before{display:none}
+#roster div{display:flex;gap:8px;margin-top:8px}
+#roster input{flex:1;min-width:0;height:46px;padding:0 14px;border:0;border-radius:14px;background:#f6e6cb;color:var(--burn);font:600 17px/1 system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+#roster input::placeholder{color:#9a7550}
+#roster input:focus{outline:3px solid #c98f55}
+#roster button{width:46px;height:46px;border-radius:50%;background:#5a3018;color:#f6e6cb;display:grid;place-items:center}
+@media (max-width:360px){.tier th .who span{font-size:12px}}
+.p5 .who b.long,.p6 .who b.long{padding:4px 2px 5px;font:700 13px/15px system-ui,sans-serif;letter-spacing:-.3px}
+@media (max-width:360px){.p6 .who b.long{padding:4px 1px 5px;font-size:12px;letter-spacing:-.4px}}

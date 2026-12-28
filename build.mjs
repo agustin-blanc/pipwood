@@ -21,11 +21,13 @@ const path = l => l === HOME ? '/' : `/${l}/`;
 
 const alternates = [...langs.map(l => [l, l]), ['x-default', HOME]].map(([h, l]) => `<link rel="alternate" hreflang="${h}" href="${SITE}${path(l)}">`).join('\n');
 const JS = ['rollOne', 'rollMany', 'freezeOne', 'freezeMany', 'release', 'hiddenOne', 'hiddenMany', 'peek', 'reveal', 'done', 'rollFirst', 'covered', 'swipeCup',
-  'frozen', 'loose', 'sum', 'allLoose', 'no3d', 'mute', 'unmute', 'cup', 'uncover', 'hold', 'erase', 'share', 'copied', 'offline'];
+  'frozen', 'loose', 'sum', 'allLoose', 'no3d', 'mute', 'unmute', 'cup', 'uncover', 'hold', 'erase', 'share', 'copied', 'offline',
+  'asIs', 'dieOne', 'dieMany', 'dieCup', 'locked', 'rules', 'player', 'seat', 'round', 'write', 'strike', 'clear', 'drop', 'served', 'struck', 'open', 'first', 'sign', 'back',
+  'livesEach', 'livesLess', 'livesMore', 'lives', 'loseLife', 'gainLife', 'removeOne', 'nickname', 'ones', 'double', 'cats', 'games'];
 const LOCALE = { ca: 'ca_ES', gl: 'gl_ES', eu: 'eu_ES', en: 'en_US', fr: 'fr_FR', it: 'it_IT', de: 'de_DE' };   // la vista previa pide idioma_PAÍS
 for (const lang of langs) {
   const t = texts[lang], url = SITE + path(lang), json = o => JSON.stringify(o).replace(/</g, '\\u003c');
-  const vals = Object.fromEntries(Object.entries(t).map(([k, s]) => [k, esc(s)]));
+  const vals = Object.fromEntries(Object.entries(t).filter(e => typeof e[1] === 'string').map(([k, s]) => [k, esc(s)]));
   write(`.${path(lang)}index.html`, fill(page, {
     ...vals, lang: t.tag, locale: LOCALE[lang] || t.tag.replace('-', '_'), url, v, alternates, site: SITE, path: path(lang),
     flag: flag(lang),

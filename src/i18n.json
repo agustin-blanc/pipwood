@@ -61,7 +61,86 @@
   "copied": "Link copiado",
   "offline": "Lista para usar sin conexión",
   "qr": "Mostrar código QR",
-  "qrHint": "Que lo escaneen con la cámara y ya pueden jugar."
+  "qrHint": "Que lo escaneen con la cámara y ya pueden jugar.",
+  "score": "Anotador",
+  "end": "Terminar",
+  "endLabel": "Terminar la partida: mantené apretado",
+  "rules": "Reglas",
+  "players": "Jugadores",
+  "join": "Agregar",
+  "ready": "Listo",
+  "usual": "Cómo se juega normalmente",
+  "asIs": "La mesa queda como está",
+  "dieOne": "1 dado",
+  "dieMany": "{n} dados",
+  "dieCup": "{n} dados y cubilete",
+  "locked": "Para cambiar de juego, primero terminá esta partida.",
+  "player": "Jugador {n}",
+  "seat": "J{n}",
+  "round": "Ronda {n}",
+  "write": "Anotar",
+  "strike": "Tachar",
+  "clear": "Dejar libre",
+  "drop": "Quitar",
+  "served": "servido",
+  "struck": "tachada",
+  "open": "libre",
+  "first": "va primero",
+  "sign": "Cambiar signo",
+  "back": "Borrar un número",
+  "livesEach": "Vidas por jugador",
+  "livesLess": "Una vida menos para todos",
+  "livesMore": "Una vida más para todos",
+  "lives": "Vidas",
+  "loseLife": "Quitar una vida",
+  "gainLife": "Devolver una vida",
+  "removeOne": "Quitar",
+  "nickname": "Nombre",
+  "ones": "Los {n}",
+  "double": "Doble generala",
+  "cats": ["Escalera", "Full", "Póker", "Generala", "Doble"],
+  "games": {
+    "libre": { "name": "Puntaje libre" },
+    "generala": { "name": "Generala", "rules": [
+      "Tres tiros por turno. Entre tiro y tiro, congelá los dados que quieras guardar.",
+      "Cada turno se anota en una categoría libre. Si no salió nada, se tacha una.",
+      "Del 1 al 6 se suma ese número. Escalera 20, full 30, póker 40, generala 50 y doble generala 100.",
+      "Escalera, full o póker en el primer tiro suman 5 más. Generala en el primer tiro gana la partida.",
+      "Si no, gana el que más suma con todo anotado."
+    ] },
+    "diezmil": { "name": "10 mil", "rules": [
+      "Tirá y congelá al menos un dado que dé puntos. Después seguí con el resto o plantate y anotá. Si los seis dieron puntos, soltalos y seguí.",
+      "Si un tiro no da puntos, perdés lo del turno.",
+      "El 1 vale 100 y el 5 vale 50. Trío de 1, {1000}. Otro trío, su número por 100. Cada dado igual de más lo duplica. Escalera del 1 al 6, {1500}.",
+      "Para empezar a anotar hay que juntar 500 en un turno.",
+      "Gana el primero que llega a {10000} o se pasa."
+    ] },
+    "mentiroso": { "name": "Mentiroso", "rules": [
+      "Tirá tapado, espiá y pasá el celu anunciando una jugada, cierta o no, más alta que la anterior.",
+      "De menor a mayor: par, doble par, trío, full, póker y cinco iguales.",
+      "El que recibe cree o destapa. Si destapa y era mentira, pierde una vida el que mintió. Si era verdad, el que dudó.",
+      "Si cree, destapa sin mostrar, congela los que guarda, vuelve a tirar tapado y anuncia algo mayor.",
+      "Cada uno arranca con 3 vidas, o con las que elijan. Gana el último que queda."
+    ] },
+    "chancho": { "name": "Chancho", "rules": [
+      "Tirá las veces que quieras y andá sumando.",
+      "Si te plantás, anotás la suma del turno.",
+      "Si sale un 1, perdés lo del turno.",
+      "Gana el primero que llega a 100."
+    ] },
+    "barco": { "name": "Barco, capitán y tripulación", "rules": [
+      "Tres tiros por turno.",
+      "Hay que sacar un 6 (barco), un 5 (capitán) y un 4 (tripulación), en ese orden. Congelalos a medida que salen.",
+      "Con los tres, los otros dos dados son tu puntaje. Si te quedan tiros, podés volver a tirarlos.",
+      "Si falta alguno, el turno vale 0.",
+      "Gana el que más suma."
+    ] },
+    "alto": { "name": "El más alto gana", "rules": [
+      "Cada uno tira una vez.",
+      "Gana la ronda el que saca la suma más alta.",
+      "Si empatan, desempatan con otro tiro."
+    ] }
+  }
 },
 "es": {
   "name": "Español (España)",
@@ -125,7 +204,86 @@
   "copied": "Enlace copiado",
   "offline": "Lista para usar sin conexión",
   "qr": "Mostrar código QR",
-  "qrHint": "Que lo escaneen con la cámara y ya pueden jugar."
+  "qrHint": "Que lo escaneen con la cámara y ya pueden jugar.",
+  "score": "Marcador",
+  "end": "Terminar",
+  "endLabel": "Terminar la partida: mantén pulsado",
+  "rules": "Reglas",
+  "players": "Jugadores",
+  "join": "Añadir",
+  "ready": "Listo",
+  "usual": "Cómo se juega normalmente",
+  "asIs": "La mesa queda como está",
+  "dieOne": "1 dado",
+  "dieMany": "{n} dados",
+  "dieCup": "{n} dados y cubilete",
+  "locked": "Para cambiar de juego, primero termina esta partida.",
+  "player": "Jugador {n}",
+  "seat": "J{n}",
+  "round": "Ronda {n}",
+  "write": "Anotar",
+  "strike": "Tachar",
+  "clear": "Dejar libre",
+  "drop": "Quitar",
+  "served": "servido",
+  "struck": "tachada",
+  "open": "libre",
+  "first": "va primero",
+  "sign": "Cambiar signo",
+  "back": "Borrar un número",
+  "livesEach": "Vidas por jugador",
+  "livesLess": "Una vida menos para todos",
+  "livesMore": "Una vida más para todos",
+  "lives": "Vidas",
+  "loseLife": "Quitar una vida",
+  "gainLife": "Devolver una vida",
+  "removeOne": "Quitar",
+  "nickname": "Nombre",
+  "ones": "Los {n}",
+  "double": "Doble generala",
+  "cats": ["Escalera", "Full", "Póker", "Generala", "Doble"],
+  "games": {
+    "libre": { "name": "Puntuación libre" },
+    "generala": { "name": "Generala", "rules": [
+      "Tres tiradas por turno. Entre tirada y tirada, congela los dados que quieras guardar.",
+      "Cada turno se anota en una categoría libre. Si no ha salido nada, se tacha una.",
+      "Del 1 al 6 se suma ese número. Escalera 20, full 30, póker 40, generala 50 y doble generala 100.",
+      "Escalera, full o póker en la primera tirada suman 5 más. Generala en la primera tirada gana la partida.",
+      "Si no, gana quien más suma con todo anotado."
+    ] },
+    "diezmil": { "name": "10 mil", "rules": [
+      "Tira y congela al menos un dado que dé puntos. Después sigue con el resto o plántate y anota. Si los seis han dado puntos, suéltalos y sigue.",
+      "Si una tirada no da puntos, pierdes lo del turno.",
+      "El 1 vale 100 y el 5 vale 50. Trío de 1, {1000}. Otro trío, su número por 100. Cada dado igual de más lo duplica. Escalera del 1 al 6, {1500}.",
+      "Para empezar a anotar hay que reunir 500 en un turno.",
+      "Gana el primero que llega a {10000} o se pasa."
+    ] },
+    "mentiroso": { "name": "Mentiroso", "rules": [
+      "Tira tapado, espía y pasa el móvil anunciando una jugada, cierta o no, más alta que la anterior.",
+      "De menor a mayor: pareja, doble pareja, trío, full, póker y cinco iguales.",
+      "Quien recibe cree o destapa. Si destapa y era mentira, pierde una vida quien mintió. Si era verdad, quien dudó.",
+      "Si cree, destapa sin mostrar, congela los que guarda, vuelve a tirar tapado y anuncia algo mayor.",
+      "Cada uno empieza con 3 vidas, o con las que elijáis. Gana el último que queda."
+    ] },
+    "chancho": { "name": "Cerdo", "rules": [
+      "Tira las veces que quieras y ve sumando.",
+      "Si te plantas, anotas la suma del turno.",
+      "Si sale un 1, pierdes lo del turno.",
+      "Gana el primero que llega a 100."
+    ] },
+    "barco": { "name": "Barco, capitán y tripulación", "rules": [
+      "Tres tiradas por turno.",
+      "Hay que sacar un 6 (barco), un 5 (capitán) y un 4 (tripulación), en ese orden. Congélalos a medida que salen.",
+      "Con los tres, los otros dos dados son tu puntuación. Si te quedan tiradas, puedes volver a tirarlos.",
+      "Si falta alguno, el turno vale 0.",
+      "Gana quien más suma."
+    ] },
+    "alto": { "name": "El más alto gana", "rules": [
+      "Cada uno tira una vez.",
+      "Gana la ronda quien saca la suma más alta.",
+      "Si empatáis, desempatad con otra tirada."
+    ] }
+  }
 },
 "ca": {
   "name": "Català",
@@ -189,7 +347,86 @@
   "copied": "Enllaç copiat",
   "offline": "A punt per fer servir sense connexió",
   "qr": "Mostra el codi QR",
-  "qrHint": "Que l’escanegin amb la càmera i ja poden jugar."
+  "qrHint": "Que l’escanegin amb la càmera i ja poden jugar.",
+  "score": "Marcador",
+  "end": "Acabar",
+  "endLabel": "Acabar la partida: mantén premut",
+  "rules": "Regles",
+  "players": "Jugadors",
+  "join": "Afegir",
+  "ready": "Fet",
+  "usual": "Com es juga normalment",
+  "asIs": "La taula queda com està",
+  "dieOne": "1 dau",
+  "dieMany": "{n} daus",
+  "dieCup": "{n} daus i gobelet",
+  "locked": "Per canviar de joc, primer acaba aquesta partida.",
+  "player": "Jugador {n}",
+  "seat": "J{n}",
+  "round": "Ronda {n}",
+  "write": "Anotar",
+  "strike": "Ratllar",
+  "clear": "Deixar lliure",
+  "drop": "Treure",
+  "served": "servit",
+  "struck": "ratllada",
+  "open": "lliure",
+  "first": "va primer",
+  "sign": "Canviar el signe",
+  "back": "Esborrar un número",
+  "livesEach": "Vides per jugador",
+  "livesLess": "Una vida menys per a tothom",
+  "livesMore": "Una vida més per a tothom",
+  "lives": "Vides",
+  "loseLife": "Treure una vida",
+  "gainLife": "Tornar una vida",
+  "removeOne": "Treure",
+  "nickname": "Nom",
+  "ones": "Els {n}",
+  "double": "Doble generala",
+  "cats": ["Escala", "Full", "Pòquer", "Generala", "Doble"],
+  "games": {
+    "libre": { "name": "Puntuació lliure" },
+    "generala": { "name": "Generala", "rules": [
+      "Tres tirades per torn. Entre tirada i tirada, congela els daus que vulguis guardar.",
+      "Cada torn s’anota en una categoria lliure. Si no ha sortit res, se’n ratlla una.",
+      "De l’1 al 6 se suma aquell número. Escala 20, full 30, pòquer 40, generala 50 i doble generala 100.",
+      "Escala, full o pòquer a la primera tirada sumen 5 més. Generala a la primera tirada guanya la partida.",
+      "Si no, guanya qui més suma amb tot anotat."
+    ] },
+    "diezmil": { "name": "10 mil", "rules": [
+      "Tira i congela almenys un dau que doni punts. Després segueix amb la resta o planta’t i anota. Si tots sis han donat punts, deixa’ls anar i segueix.",
+      "Si una tirada no dona punts, perds els del torn.",
+      "L’1 val 100 i el 5 val 50. Trio d’1, {1000}. Un altre trio, el seu número per 100. Cada dau igual de més el duplica. Escala de l’1 al 6, {1500}.",
+      "Per començar a anotar cal reunir 500 en un torn.",
+      "Guanya el primer que arriba a {10000} o els passa."
+    ] },
+    "mentiroso": { "name": "Mentider", "rules": [
+      "Tira tapat, espia i passa el mòbil anunciant una jugada, certa o no, més alta que l’anterior.",
+      "De menor a major: parella, doble parella, trio, full, pòquer i cinc d’iguals.",
+      "Qui el rep s’ho creu o destapa. Si destapa i era mentida, perd una vida qui ha mentit. Si era veritat, qui ha dubtat.",
+      "Si s’ho creu, destapa sense ensenyar-los, congela els que guarda, torna a tirar tapat i anuncia una cosa més alta.",
+      "Cadascú comença amb 3 vides, o amb les que trieu. Guanya l’últim que queda."
+    ] },
+    "chancho": { "name": "Porc", "rules": [
+      "Tira les vegades que vulguis i ves sumant.",
+      "Si et plantes, anotes la suma del torn.",
+      "Si surt un 1, perds els punts del torn.",
+      "Guanya el primer que arriba a 100."
+    ] },
+    "barco": { "name": "Vaixell, capità i tripulació", "rules": [
+      "Tres tirades per torn.",
+      "Cal treure un 6 (vaixell), un 5 (capità) i un 4 (tripulació), en aquest ordre. Congela’ls a mesura que surten.",
+      "Amb tots tres, els altres dos daus són la teva puntuació. Si et queden tirades, els pots tornar a tirar.",
+      "Si en falta algun, el torn val 0.",
+      "Guanya qui més suma."
+    ] },
+    "alto": { "name": "Guanya el més alt", "rules": [
+      "Cadascú tira una vegada.",
+      "Guanya la ronda qui treu la suma més alta.",
+      "Si empateu, desempateu amb una altra tirada."
+    ] }
+  }
 },
 "gl": {
   "name": "Galego",
@@ -253,7 +490,86 @@
   "copied": "Ligazón copiada",
   "offline": "Lista para usar sen conexión",
   "qr": "Mostrar o código QR",
-  "qrHint": "Que o escaneen coa cámara e xa poden xogar."
+  "qrHint": "Que o escaneen coa cámara e xa poden xogar.",
+  "score": "Marcador",
+  "end": "Rematar",
+  "endLabel": "Rematar a partida: mantén premido",
+  "rules": "Regras",
+  "players": "Xogadores",
+  "join": "Engadir",
+  "ready": "Listo",
+  "usual": "Como se xoga normalmente",
+  "asIs": "A mesa queda como está",
+  "dieOne": "1 dado",
+  "dieMany": "{n} dados",
+  "dieCup": "{n} dados e cubilete",
+  "locked": "Para cambiar de xogo, primeiro remata esta partida.",
+  "player": "Xogador {n}",
+  "seat": "X{n}",
+  "round": "Rolda {n}",
+  "write": "Anotar",
+  "strike": "Riscar",
+  "clear": "Deixar libre",
+  "drop": "Quitar",
+  "served": "servido",
+  "struck": "riscada",
+  "open": "libre",
+  "first": "vai primeiro",
+  "sign": "Cambiar o signo",
+  "back": "Borrar un número",
+  "livesEach": "Vidas por xogador",
+  "livesLess": "Unha vida menos para todos",
+  "livesMore": "Unha vida máis para todos",
+  "lives": "Vidas",
+  "loseLife": "Quitar unha vida",
+  "gainLife": "Devolver unha vida",
+  "removeOne": "Quitar",
+  "nickname": "Nome",
+  "ones": "Os {n}",
+  "double": "Dobre generala",
+  "cats": ["Escaleira", "Full", "Póker", "Generala", "Dobre"],
+  "games": {
+    "libre": { "name": "Puntuación libre" },
+    "generala": { "name": "Generala", "rules": [
+      "Tres tiradas por quenda. Entre tirada e tirada, conxela os dados que queiras gardar.",
+      "Cada quenda anótase nunha categoría libre. Se non saíu nada, ríscase unha.",
+      "Do 1 ao 6 súmase ese número. Escaleira 20, full 30, póker 40, generala 50 e dobre generala 100.",
+      "Escaleira, full ou póker na primeira tirada suman 5 máis. Generala na primeira tirada gaña a partida.",
+      "Se non, gaña quen máis suma con todo anotado."
+    ] },
+    "diezmil": { "name": "10 mil", "rules": [
+      "Tira e conxela polo menos un dado que dea puntos. Despois segue co resto ou plántate e anota. Se os seis deron puntos, sóltaos e segue.",
+      "Se unha tirada non dá puntos, perdes os da quenda.",
+      "O 1 vale 100 e o 5 vale 50. Trío de 1, {1000}. Outro trío, o seu número por 100. Cada dado igual de máis duplícao. Escaleira do 1 ao 6, {1500}.",
+      "Para empezar a anotar hai que xuntar 500 nunha quenda.",
+      "Gaña o primeiro que chega a {10000} ou se pasa."
+    ] },
+    "mentiroso": { "name": "Mentireiro", "rules": [
+      "Tira tapado, espía e pasa o móbil anunciando unha xogada, certa ou non, máis alta que a anterior.",
+      "De menor a maior: parella, dobre parella, trío, full, póker e cinco iguais.",
+      "Quen recibe cre ou destapa. Se destapa e era mentira, perde unha vida quen mentiu. Se era verdade, quen dubidou.",
+      "Se cre, destapa sen mostrar, conxela os que garda, volve tirar tapado e anuncia algo maior.",
+      "Cada un empeza con 3 vidas, ou coas que escollades. Gaña o último que queda."
+    ] },
+    "chancho": { "name": "Porco", "rules": [
+      "Tira as veces que queiras e vai sumando.",
+      "Se te plantas, anotas a suma da quenda.",
+      "Se sae un 1, perdes os puntos da quenda.",
+      "Gaña o primeiro que chega a 100."
+    ] },
+    "barco": { "name": "Barco, capitán e tripulación", "rules": [
+      "Tres tiradas por quenda.",
+      "Hai que sacar un 6 (barco), un 5 (capitán) e un 4 (tripulación), nesa orde. Conxélaos a medida que saen.",
+      "Cos tres, os outros dous dados son a túa puntuación. Se che quedan tiradas, podes volver tiralos.",
+      "Se falta algún, a quenda vale 0.",
+      "Gaña quen máis suma."
+    ] },
+    "alto": { "name": "Gaña o máis alto", "rules": [
+      "Cada un tira unha vez.",
+      "Gaña a rolda quen saca a suma máis alta.",
+      "Se empatades, desempatade con outra tirada."
+    ] }
+  }
 },
 "eu": {
   "name": "Euskara",
@@ -317,7 +633,86 @@
   "copied": "Esteka kopiatuta",
   "offline": "Konexiorik gabe erabiltzeko prest",
   "qr": "Erakutsi QR kodea",
-  "qrHint": "Kamerarekin eskaneatu eta jolasteko prest."
+  "qrHint": "Kamerarekin eskaneatu eta jolasteko prest.",
+  "score": "Puntuak",
+  "end": "Amaitu",
+  "endLabel": "Amaitu partida: eduki sakatuta",
+  "rules": "Arauak",
+  "players": "Jokalariak",
+  "join": "Gehitu",
+  "ready": "Prest",
+  "usual": "Nola jokatzen den normalean",
+  "asIs": "Mahaia dagoen bezala geratzen da",
+  "dieOne": "Dado 1",
+  "dieMany": "{n} dado",
+  "dieCup": "{n} dado eta kubiletea",
+  "locked": "Jokoa aldatzeko, amaitu lehenengo partida hau.",
+  "player": "{n}. jokalaria",
+  "seat": "J{n}",
+  "round": "{n}. txanda",
+  "write": "Idatzi",
+  "strike": "Marratu",
+  "clear": "Libre utzi",
+  "drop": "Kendu",
+  "served": "lehen jaurtiketan",
+  "struck": "marratuta",
+  "open": "libre",
+  "first": "lehenengo doa",
+  "sign": "Aldatu zeinua",
+  "back": "Ezabatu zenbaki bat",
+  "livesEach": "Bizitzak jokalariko",
+  "livesLess": "Bizitza bat gutxiago denentzat",
+  "livesMore": "Bizitza bat gehiago denentzat",
+  "lives": "Bizitzak",
+  "loseLife": "Kendu bizitza bat",
+  "gainLife": "Itzuli bizitza bat",
+  "removeOne": "Kendu",
+  "nickname": "Izena",
+  "ones": "{n} zenbakia",
+  "double": "Generala bikoitza",
+  "cats": ["Eskailera", "Full", "Pokerra", "Generala", "Bikoitza"],
+  "games": {
+    "libre": { "name": "Puntuazio librea" },
+    "generala": { "name": "Generala", "rules": [
+      "Hiru jaurtiketa txandako. Jaurtiketen artean, izoztu gorde nahi dituzun dadoak.",
+      "Txanda bakoitza kategoria libre batean idazten da. Ezer atera ez bada, bat marratzen da.",
+      "1etik 6ra, zenbaki hori batzen da. Eskailera 20, full 30, pokerra 40, generala 50 eta generala bikoitza 100.",
+      "Eskailerak, fullak edo pokerrak 5 gehiago balio dute lehen jaurtiketan. Generala lehen jaurtiketan ateraz gero, partida irabazten da.",
+      "Bestela, dena idatzita gehien batzen duenak irabazten du."
+    ] },
+    "diezmil": { "name": "10 mila", "rules": [
+      "Bota eta izoztu puntuak ematen dituen dado bat gutxienez. Gero, jarraitu besteekin edo gelditu eta idatzi. Seiek puntuak eman badituzte, askatu eta jarraitu.",
+      "Jaurtiketa batek punturik ematen ez badu, txandakoak galtzen dituzu.",
+      "1ekoak 100 balio du eta 5ekoak 50. 1eko hirukotea, {1000}. Beste hirukoteak, zenbakia bider 100. Dado berdin gehigarri bakoitzak bikoiztu egiten du. 1etik 6rako eskailera, {1500}.",
+      "Idazten hasteko, 500 puntu lortu behar dira txanda batean.",
+      "{10000} puntura iristen edo gainditzen duen lehenak irabazten du."
+    ] },
+    "mentiroso": { "name": "Gezurtia", "rules": [
+      "Bota estalita, begiratu eta pasa mugikorra, aurrekoa baino jokaldi altuagoa iragarriz, egia izan ala ez.",
+      "Txikienetik handienera: bikotea, bikote bikoitza, hirukotea, full, pokerra eta bost berdin.",
+      "Jasotzen duenak sinetsi edo erakutsi egiten du. Erakutsi eta gezurra bazen, gezurra esan duenak bizitza bat galtzen du. Egia bazen, zalantza egin duenak.",
+      "Sinesten badu, dadoak begiratzen ditu besteei erakutsi gabe, gordetzekoak izozten ditu, berriro botatzen du estalita eta zerbait altuagoa iragartzen du.",
+      "Bakoitza 3 bizitzarekin hasten da, edo aukeratzen dituzuenekin. Geratzen den azkenak irabazten du."
+    ] },
+    "chancho": { "name": "Txerria", "rules": [
+      "Bota nahi adina aldiz eta joan batzen.",
+      "Gelditzen bazara, txandako batura idazten duzu.",
+      "1ekoa ateratzen bada, txandako puntuak galtzen dituzu.",
+      "100era iristen den lehenak irabazten du."
+    ] },
+    "barco": { "name": "Itsasontzia, kapitaina eta tripulazioa", "rules": [
+      "Hiru jaurtiketa txandako.",
+      "6 bat (itsasontzia), 5 bat (kapitaina) eta 4 bat (tripulazioa) atera behar dira, ordena horretan. Izoztu atera ahala.",
+      "Hirurak lortuta, beste bi dadoak dira zure puntuazioa. Jaurtiketak geratzen bazaizkizu, berriro bota ditzakezu.",
+      "Bat falta bada, txandak 0 balio du.",
+      "Gehien batzen duenak irabazten du."
+    ] },
+    "alto": { "name": "Altuenak irabazten du", "rules": [
+      "Bakoitzak behin botatzen du.",
+      "Batura altuena lortzen duenak irabazten du txanda.",
+      "Berdinketa badago, bota berriro."
+    ] }
+  }
 },
 "en": {
   "name": "English",
@@ -381,7 +776,86 @@
   "copied": "Link copied",
   "offline": "Ready to use offline",
   "qr": "Show QR code",
-  "qrHint": "Have them scan it with their camera and start playing."
+  "qrHint": "Have them scan it with their camera and start playing.",
+  "score": "Scores",
+  "end": "End game",
+  "endLabel": "End the game: press and hold",
+  "rules": "Rules",
+  "players": "Players",
+  "join": "Add",
+  "ready": "Done",
+  "usual": "How it’s usually played",
+  "asIs": "The table stays as it is",
+  "dieOne": "1 die",
+  "dieMany": "{n} dice",
+  "dieCup": "{n} dice and cup",
+  "locked": "To switch games, end this one first.",
+  "player": "Player {n}",
+  "seat": "P{n}",
+  "round": "Round {n}",
+  "write": "Save",
+  "strike": "Cross out",
+  "clear": "Leave open",
+  "drop": "Remove",
+  "served": "first roll",
+  "struck": "crossed out",
+  "open": "open",
+  "first": "in the lead",
+  "sign": "Change sign",
+  "back": "Delete a digit",
+  "livesEach": "Lives per player",
+  "livesLess": "One life less for everyone",
+  "livesMore": "One life more for everyone",
+  "lives": "Lives",
+  "loseLife": "Take a life",
+  "gainLife": "Give a life back",
+  "removeOne": "Remove",
+  "nickname": "Name",
+  "ones": "{n}s",
+  "double": "Double Generala",
+  "cats": ["Straight", "Full", "Poker", "Generala", "Double"],
+  "games": {
+    "libre": { "name": "Free scoring" },
+    "generala": { "name": "Generala", "rules": [
+      "Three rolls per turn. Between rolls, freeze the dice you want to keep.",
+      "Each turn scores in one open category. If nothing fits, cross one out.",
+      "For 1 to 6, add up that number. Straight 20, full house 30, poker (four of a kind) 40, Generala 50 and double Generala 100.",
+      "A straight, full house or poker on the first roll scores 5 more. Generala on the first roll wins the game.",
+      "Otherwise, the highest total wins once everything is filled in."
+    ] },
+    "diezmil": { "name": "Ten Thousand", "rules": [
+      "Roll and freeze at least one scoring die. Then keep rolling the rest, or stop and score. If all six scored, release them and keep going.",
+      "If a roll scores nothing, you lose the points from that turn.",
+      "Each 1 is worth 100 and each 5 is worth 50. Three 1s, {1000}. Any other three of a kind, the number times 100. Each extra matching die doubles it. Straight from 1 to 6, {1500}.",
+      "To get on the board you need 500 in a single turn.",
+      "The first to reach or pass {10000} wins."
+    ] },
+    "mentiroso": { "name": "Liar’s Dice", "rules": [
+      "Roll hidden, peek and pass the phone, calling a hand higher than the last one, true or not.",
+      "From low to high: pair, two pair, three of a kind, full house, four of a kind and five of a kind.",
+      "The next player believes it or uncovers the dice. If it was a lie, the liar loses a life. If it was true, the doubter does.",
+      "If they believe it, they uncover without showing, freeze the dice they keep, roll hidden again and call something higher.",
+      "Everyone starts with 3 lives, or as many as you choose. The last one left wins."
+    ] },
+    "chancho": { "name": "Pig", "rules": [
+      "Roll as many times as you like, adding up as you go.",
+      "If you stop, you score the total for the turn.",
+      "If you roll a 1, you lose the points from that turn.",
+      "The first to reach 100 wins."
+    ] },
+    "barco": { "name": "Ship, Captain and Crew", "rules": [
+      "Three rolls per turn.",
+      "You need a 6 (ship), a 5 (captain) and a 4 (crew), in that order. Freeze them as they come up.",
+      "Once you have all three, the other two dice are your score. If you have rolls left, you can roll them again.",
+      "If any is missing, the turn scores 0.",
+      "The highest total wins."
+    ] },
+    "alto": { "name": "High Roll", "rules": [
+      "Everyone rolls once.",
+      "The highest total wins the round.",
+      "If it’s a tie, roll again to break it."
+    ] }
+  }
 },
 "pt": {
   "name": "Português (Portugal)",
@@ -445,7 +919,86 @@
   "copied": "Ligação copiada",
   "offline": "Pronta a usar sem ligação",
   "qr": "Mostrar código QR",
-  "qrHint": "Basta lerem o código com a câmara para começar a jogar."
+  "qrHint": "Basta lerem o código com a câmara para começar a jogar.",
+  "score": "Pontos",
+  "end": "Terminar",
+  "endLabel": "Terminar o jogo: mantém premido",
+  "rules": "Regras",
+  "players": "Jogadores",
+  "join": "Adicionar",
+  "ready": "Pronto",
+  "usual": "Como se joga normalmente",
+  "asIs": "A mesa fica como está",
+  "dieOne": "1 dado",
+  "dieMany": "{n} dados",
+  "dieCup": "{n} dados e copo",
+  "locked": "Para mudar de jogo, termina primeiro este.",
+  "player": "Jogador {n}",
+  "seat": "J{n}",
+  "round": "Ronda {n}",
+  "write": "Anotar",
+  "strike": "Riscar",
+  "clear": "Deixar livre",
+  "drop": "Remover",
+  "served": "à primeira",
+  "struck": "riscada",
+  "open": "livre",
+  "first": "vai à frente",
+  "sign": "Mudar o sinal",
+  "back": "Apagar um número",
+  "livesEach": "Vidas por jogador",
+  "livesLess": "Menos uma vida para todos",
+  "livesMore": "Mais uma vida para todos",
+  "lives": "Vidas",
+  "loseLife": "Tirar uma vida",
+  "gainLife": "Devolver uma vida",
+  "removeOne": "Remover",
+  "nickname": "Nome",
+  "ones": "Os {n}",
+  "double": "Generala dupla",
+  "cats": ["Seguida", "Full", "Póquer", "Generala", "Dupla"],
+  "games": {
+    "libre": { "name": "Pontuação livre" },
+    "generala": { "name": "Generala", "rules": [
+      "Três lançamentos por vez. Entre lançamentos, congela os dados que queres guardar.",
+      "Em cada vez, anota-se numa categoria livre. Se não saiu nada, risca-se uma.",
+      "Do 1 ao 6, soma-se esse número. Seguida 20, full 30, póquer 40, generala 50 e generala dupla 100.",
+      "Seguida, full ou póquer no primeiro lançamento valem mais 5. Generala no primeiro lançamento ganha o jogo.",
+      "Se não, ganha quem somar mais com tudo anotado."
+    ] },
+    "diezmil": { "name": "10 mil", "rules": [
+      "Lança e congela pelo menos um dado que dê pontos. Depois continua com os outros, ou para e anota. Se os seis deram pontos, solta-os e continua.",
+      "Se um lançamento não der pontos, perdes os dessa vez.",
+      "O 1 vale 100 e o 5 vale 50. Trio de 1, {1000}. Outro trio, o número vezes 100. Cada dado igual a mais duplica o valor. Seguida do 1 ao 6, {1500}.",
+      "Para começar a anotar é preciso juntar 500 numa só vez.",
+      "Ganha o primeiro a chegar a {10000} ou a passar."
+    ] },
+    "mentiroso": { "name": "Mentiroso", "rules": [
+      "Lança tapado, espreita e passa o telemóvel, anunciando uma jogada, verdadeira ou não, mais alta do que a anterior.",
+      "Da menor para a maior: par, dois pares, trio, full, póquer e cinco iguais.",
+      "Quem recebe acredita ou destapa. Se destapar e for mentira, perde uma vida quem mentiu. Se for verdade, quem duvidou.",
+      "Se acreditar, destapa sem mostrar, congela os que guarda, volta a lançar tapado e anuncia algo mais alto.",
+      "Cada um começa com 3 vidas, ou com as que escolherem. Ganha o último que restar."
+    ] },
+    "chancho": { "name": "Porco", "rules": [
+      "Lança as vezes que quiseres e vai somando.",
+      "Se parares, anotas a soma dessa vez.",
+      "Se sair um 1, perdes os pontos dessa vez.",
+      "Ganha o primeiro a chegar a 100."
+    ] },
+    "barco": { "name": "Barco, capitão e tripulação", "rules": [
+      "Três lançamentos por vez.",
+      "É preciso tirar um 6 (barco), um 5 (capitão) e um 4 (tripulação), por esta ordem. Congela-os à medida que saem.",
+      "Com os três, os outros dois dados são a tua pontuação. Se ainda tiveres lançamentos, podes voltar a lançá-los.",
+      "Se faltar algum, essa vez vale 0.",
+      "Ganha quem somar mais."
+    ] },
+    "alto": { "name": "Ganha o mais alto", "rules": [
+      "Cada um lança uma vez.",
+      "Ganha a ronda quem tiver a soma mais alta.",
+      "Em caso de empate, lancem outra vez."
+    ] }
+  }
 },
 "pt-br": {
   "name": "Português (Brasil)",
@@ -509,7 +1062,86 @@
   "copied": "Link copiado",
   "offline": "Pronta para usar sem conexão",
   "qr": "Mostrar QR code",
-  "qrHint": "É só escanear com a câmera para começar a jogar."
+  "qrHint": "É só escanear com a câmera para começar a jogar.",
+  "score": "Placar",
+  "end": "Encerrar",
+  "endLabel": "Encerrar a partida: mantenha pressionado",
+  "rules": "Regras",
+  "players": "Jogadores",
+  "join": "Adicionar",
+  "ready": "Pronto",
+  "usual": "Como se joga normalmente",
+  "asIs": "A mesa fica como está",
+  "dieOne": "1 dado",
+  "dieMany": "{n} dados",
+  "dieCup": "{n} dados e copo",
+  "locked": "Para trocar de jogo, encerre esta partida primeiro.",
+  "player": "Jogador {n}",
+  "seat": "J{n}",
+  "round": "Rodada {n}",
+  "write": "Anotar",
+  "strike": "Riscar",
+  "clear": "Deixar livre",
+  "drop": "Remover",
+  "served": "de primeira",
+  "struck": "riscada",
+  "open": "livre",
+  "first": "está na frente",
+  "sign": "Trocar o sinal",
+  "back": "Apagar um número",
+  "livesEach": "Vidas por jogador",
+  "livesLess": "Uma vida a menos para todos",
+  "livesMore": "Uma vida a mais para todos",
+  "lives": "Vidas",
+  "loseLife": "Tirar uma vida",
+  "gainLife": "Devolver uma vida",
+  "removeOne": "Remover",
+  "nickname": "Nome",
+  "ones": "Os {n}",
+  "double": "General duplo",
+  "cats": ["Seguida", "Full", "Pôquer", "General", "Duplo"],
+  "games": {
+    "libre": { "name": "Pontuação livre" },
+    "generala": { "name": "General", "rules": [
+      "Três lançamentos por vez. Entre um e outro, congele os dados que quiser guardar.",
+      "A cada vez, anote em uma categoria livre. Se não saiu nada, risque uma.",
+      "Do 1 ao 6, soma-se esse número. Seguida 20, full 30, pôquer 40, general 50 e general duplo 100.",
+      "Seguida, full ou pôquer no primeiro lançamento valem 5 a mais. General no primeiro lançamento ganha a partida.",
+      "Se não, ganha quem somar mais com tudo anotado."
+    ] },
+    "diezmil": { "name": "10 mil", "rules": [
+      "Lance e congele pelo menos um dado que dê pontos. Depois continue com os outros, ou pare e anote. Se os seis deram pontos, solte todos e continue.",
+      "Se um lançamento não der pontos, você perde os da vez.",
+      "O 1 vale 100 e o 5 vale 50. Trinca de 1, {1000}. Outra trinca, o número vezes 100. Cada dado igual a mais dobra o valor. Seguida do 1 ao 6, {1500}.",
+      "Para começar a anotar é preciso juntar 500 em uma só vez.",
+      "Ganha o primeiro que chegar a {10000} ou passar."
+    ] },
+    "mentiroso": { "name": "Mentiroso", "rules": [
+      "Lance escondido, espie e passe o celular anunciando uma jogada, verdadeira ou não, mais alta que a anterior.",
+      "Da menor para a maior: par, dois pares, trinca, full, pôquer e cinco iguais.",
+      "Quem recebe acredita ou destapa. Se destapar e for mentira, perde uma vida quem mentiu. Se for verdade, quem duvidou.",
+      "Se acreditar, destapa sem mostrar, congela os que guarda, lança escondido de novo e anuncia algo mais alto.",
+      "Cada um começa com 3 vidas, ou com quantas vocês escolherem. Ganha o último que restar."
+    ] },
+    "chancho": { "name": "Porco", "rules": [
+      "Lance quantas vezes quiser e vá somando.",
+      "Se parar, você anota a soma da vez.",
+      "Se sair um 1, você perde os pontos da vez.",
+      "Ganha o primeiro que chegar a 100."
+    ] },
+    "barco": { "name": "Barco, capitão e tripulação", "rules": [
+      "Três lançamentos por vez.",
+      "É preciso tirar um 6 (barco), um 5 (capitão) e um 4 (tripulação), nessa ordem. Congele conforme forem saindo.",
+      "Com os três, os outros dois dados são a sua pontuação. Se ainda tiver lançamentos, pode lançar esses dois de novo.",
+      "Se faltar algum, a vez vale 0.",
+      "Ganha quem somar mais."
+    ] },
+    "alto": { "name": "Ganha o mais alto", "rules": [
+      "Cada um lança uma vez.",
+      "Ganha a rodada quem tirar a soma mais alta.",
+      "Se der empate, lancem de novo."
+    ] }
+  }
 },
 "fr": {
   "name": "Français",
@@ -573,7 +1205,86 @@
   "copied": "Lien copié",
   "offline": "Prête à être utilisée hors ligne",
   "qr": "Afficher le code QR",
-  "qrHint": "Il suffit de le scanner avec l’appareil photo pour jouer."
+  "qrHint": "Il suffit de le scanner avec l’appareil photo pour jouer.",
+  "score": "Scores",
+  "end": "Terminer",
+  "endLabel": "Terminer la partie : maintenez appuyé",
+  "rules": "Règles",
+  "players": "Joueurs",
+  "join": "Ajouter",
+  "ready": "C’est bon",
+  "usual": "Comment on joue d’habitude",
+  "asIs": "La table reste comme elle est",
+  "dieOne": "1 dé",
+  "dieMany": "{n} dés",
+  "dieCup": "{n} dés et gobelet",
+  "locked": "Pour changer de jeu, terminez d’abord cette partie.",
+  "player": "Joueur {n}",
+  "seat": "J{n}",
+  "round": "Manche {n}",
+  "write": "Noter",
+  "strike": "Barrer",
+  "clear": "Laisser libre",
+  "drop": "Retirer",
+  "served": "du premier coup",
+  "struck": "barrée",
+  "open": "libre",
+  "first": "en tête",
+  "sign": "Changer le signe",
+  "back": "Effacer un chiffre",
+  "livesEach": "Vies par joueur",
+  "livesLess": "Une vie de moins pour tous",
+  "livesMore": "Une vie de plus pour tous",
+  "lives": "Vies",
+  "loseLife": "Retirer une vie",
+  "gainLife": "Rendre une vie",
+  "removeOne": "Retirer",
+  "nickname": "Nom",
+  "ones": "Les {n}",
+  "double": "Double generala",
+  "cats": ["Suite", "Full", "Carré", "Generala", "Double"],
+  "games": {
+    "libre": { "name": "Score libre" },
+    "generala": { "name": "Generala", "rules": [
+      "Trois lancers par tour. Entre deux lancers, bloquez les dés que vous voulez garder.",
+      "Chaque tour se note dans une catégorie libre. Si rien n’est sorti, on en barre une.",
+      "De 1 à 6, on additionne ce chiffre. Suite 20, full 30, carré 40, generala 50 et double generala 100.",
+      "Suite, full ou carré au premier lancer valent 5 de plus. Une generala au premier lancer gagne la partie.",
+      "Sinon, le plus grand total gagne une fois tout rempli."
+    ] },
+    "diezmil": { "name": "10 000", "rules": [
+      "Lancez et bloquez au moins un dé qui rapporte. Continuez ensuite avec les autres, ou arrêtez-vous et notez. Si les six ont rapporté, libérez-les et continuez.",
+      "Si un lancer ne rapporte rien, vous perdez les points du tour.",
+      "Le 1 vaut 100 et le 5 vaut 50. Brelan de 1, {1000}. Autre brelan, son chiffre fois 100. Chaque dé identique en plus double la valeur. Suite de 1 à 6, {1500}.",
+      "Pour commencer à noter, il faut réunir 500 en un seul tour.",
+      "Le premier qui atteint ou dépasse {10000} gagne."
+    ] },
+    "mentiroso": { "name": "Menteur", "rules": [
+      "Lancez caché, regardez et passez le téléphone en annonçant une main, vraie ou fausse, plus haute que la précédente.",
+      "De la plus basse à la plus haute : paire, double paire, brelan, full, carré et cinq identiques.",
+      "Le suivant croit ou découvre. S’il découvre et que c’était faux, le menteur perd une vie. Si c’était vrai, c’est lui qui la perd.",
+      "S’il croit, il découvre sans montrer, bloque les dés qu’il garde, relance caché et annonce plus haut.",
+      "Chacun commence avec 3 vies, ou autant que vous voulez. Le dernier en jeu gagne."
+    ] },
+    "chancho": { "name": "Cochon", "rules": [
+      "Lancez autant de fois que vous voulez en additionnant.",
+      "Si vous vous arrêtez, vous notez le total du tour.",
+      "Si un 1 sort, vous perdez les points du tour.",
+      "Le premier qui atteint 100 gagne."
+    ] },
+    "barco": { "name": "Bateau, capitaine et équipage", "rules": [
+      "Trois lancers par tour.",
+      "Il faut un 6 (bateau), un 5 (capitaine) et un 4 (équipage), dans cet ordre. Bloquez-les au fur et à mesure.",
+      "Avec les trois, les deux autres dés donnent votre score. S’il vous reste des lancers, vous pouvez les relancer.",
+      "S’il en manque un, le tour vaut 0.",
+      "Le plus grand total gagne."
+    ] },
+    "alto": { "name": "Le plus haut gagne", "rules": [
+      "Chacun lance une fois.",
+      "Le plus grand total gagne la manche.",
+      "En cas d’égalité, relancez pour départager."
+    ] }
+  }
 },
 "it": {
   "name": "Italiano",
@@ -637,7 +1348,86 @@
   "copied": "Link copiato",
   "offline": "Pronta per l’uso offline",
   "qr": "Mostra il codice QR",
-  "qrHint": "Basta inquadrarlo con la fotocamera per giocare."
+  "qrHint": "Basta inquadrarlo con la fotocamera per giocare.",
+  "score": "Punteggi",
+  "end": "Termina",
+  "endLabel": "Termina la partita: tieni premuto",
+  "rules": "Regole",
+  "players": "Giocatori",
+  "join": "Aggiungi",
+  "ready": "Fatto",
+  "usual": "Come si gioca di solito",
+  "asIs": "Il tavolo resta com’è",
+  "dieOne": "1 dado",
+  "dieMany": "{n} dadi",
+  "dieCup": "{n} dadi e bussolotto",
+  "locked": "Per cambiare gioco, prima termina questa partita.",
+  "player": "Giocatore {n}",
+  "seat": "G{n}",
+  "round": "Turno {n}",
+  "write": "Segna",
+  "strike": "Barra",
+  "clear": "Lascia libera",
+  "drop": "Togli",
+  "served": "al primo lancio",
+  "struck": "barrata",
+  "open": "libera",
+  "first": "in testa",
+  "sign": "Cambia segno",
+  "back": "Cancella una cifra",
+  "livesEach": "Vite per giocatore",
+  "livesLess": "Una vita in meno per tutti",
+  "livesMore": "Una vita in più per tutti",
+  "lives": "Vite",
+  "loseLife": "Togli una vita",
+  "gainLife": "Ridai una vita",
+  "removeOne": "Togli",
+  "nickname": "Nome",
+  "ones": "I {n}",
+  "double": "Doppia generala",
+  "cats": ["Scala", "Full", "Poker", "Generala", "Doppia"],
+  "games": {
+    "libre": { "name": "Punteggio libero" },
+    "generala": { "name": "Generala", "rules": [
+      "Tre lanci per turno. Tra un lancio e l’altro, blocca i dadi che vuoi tenere.",
+      "Ogni turno si segna in una categoria libera. Se non è uscito nulla, se ne barra una.",
+      "Dall’1 al 6 si somma quel numero. Scala 20, full 30, poker 40, generala 50 e doppia generala 100.",
+      "Scala, full o poker al primo lancio valgono 5 in più. Generala al primo lancio vince la partita.",
+      "Altrimenti vince chi ha il totale più alto con tutto segnato."
+    ] },
+    "diezmil": { "name": "Diecimila", "rules": [
+      "Lancia e blocca almeno un dado che dà punti. Poi continua con gli altri, oppure fermati e segna. Se tutti e sei hanno dato punti, sbloccali e continua.",
+      "Se un lancio non dà punti, perdi quelli del turno.",
+      "L’1 vale 100 e il 5 vale 50. Tris di 1, {1000}. Un altro tris, il suo numero per 100. Ogni dado uguale in più raddoppia. Scala dall’1 al 6, {1500}.",
+      "Per iniziare a segnare servono 500 punti in un solo turno.",
+      "Vince il primo che arriva a {10000} o li supera."
+    ] },
+    "mentiroso": { "name": "Bugiardo", "rules": [
+      "Lancia coperto, sbircia e passa il telefono annunciando una combinazione, vera o no, più alta della precedente.",
+      "Dalla più bassa alla più alta: coppia, doppia coppia, tris, full, poker e cinque uguali.",
+      "Chi riceve ci crede o scopre. Se scopre ed era una bugia, perde una vita chi ha mentito. Se era vero, chi ha dubitato.",
+      "Se ci crede, scopre senza mostrare, blocca quelli che tiene, lancia di nuovo coperto e annuncia qualcosa di più alto.",
+      "Ognuno inizia con 3 vite, o con quante ne scegliete. Vince l’ultimo rimasto."
+    ] },
+    "chancho": { "name": "Maiale", "rules": [
+      "Lancia quante volte vuoi e continua a sommare.",
+      "Se ti fermi, segni la somma del turno.",
+      "Se esce un 1, perdi i punti del turno.",
+      "Vince il primo che arriva a 100."
+    ] },
+    "barco": { "name": "Nave, capitano e ciurma", "rules": [
+      "Tre lanci per turno.",
+      "Servono un 6 (nave), un 5 (capitano) e un 4 (ciurma), in quest’ordine. Bloccali man mano che escono.",
+      "Con tutti e tre, gli altri due dadi sono il tuo punteggio. Se ti restano lanci, puoi rilanciarli.",
+      "Se ne manca uno, il turno vale 0.",
+      "Vince chi ha il totale più alto."
+    ] },
+    "alto": { "name": "Vince il più alto", "rules": [
+      "Ognuno lancia una volta.",
+      "Vince il turno chi ha la somma più alta.",
+      "In caso di parità, si rilancia."
+    ] }
+  }
 },
 "de": {
   "name": "Deutsch",
@@ -701,6 +1491,85 @@
   "copied": "Link kopiert",
   "offline": "Offline einsatzbereit",
   "qr": "QR-Code zeigen",
-  "qrHint": "Einfach mit der Kamera scannen und losspielen."
+  "qrHint": "Einfach mit der Kamera scannen und losspielen.",
+  "score": "Punkte",
+  "end": "Beenden",
+  "endLabel": "Spiel beenden: gedrückt halten",
+  "rules": "Regeln",
+  "players": "Spieler",
+  "join": "Hinzufügen",
+  "ready": "Fertig",
+  "usual": "So wird meistens gespielt",
+  "asIs": "Der Tisch bleibt, wie er ist",
+  "dieOne": "1 Würfel",
+  "dieMany": "{n} Würfel",
+  "dieCup": "{n} Würfel und Becher",
+  "locked": "Um das Spiel zu wechseln, beende zuerst diese Partie.",
+  "player": "Spieler {n}",
+  "seat": "S{n}",
+  "round": "Runde {n}",
+  "write": "Eintragen",
+  "strike": "Streichen",
+  "clear": "Frei lassen",
+  "drop": "Entfernen",
+  "served": "im ersten Wurf",
+  "struck": "gestrichen",
+  "open": "frei",
+  "first": "in Führung",
+  "sign": "Vorzeichen wechseln",
+  "back": "Eine Ziffer löschen",
+  "livesEach": "Leben pro Spieler",
+  "livesLess": "Ein Leben weniger für alle",
+  "livesMore": "Ein Leben mehr für alle",
+  "lives": "Leben",
+  "loseLife": "Ein Leben abziehen",
+  "gainLife": "Ein Leben zurückgeben",
+  "removeOne": "Entfernen",
+  "nickname": "Name",
+  "ones": "{n}er",
+  "double": "Doppelte Generala",
+  "cats": ["Straße", "Full", "Poker", "Generala", "Doppelt"],
+  "games": {
+    "libre": { "name": "Freie Punkte" },
+    "generala": { "name": "Generala", "rules": [
+      "Drei Würfe pro Zug. Zwischen den Würfen frierst du die Würfel ein, die du behalten willst.",
+      "Jeder Zug wird in einer freien Kategorie eingetragen. Passt nichts, wird eine gestrichen.",
+      "Bei 1 bis 6 zählt die Summe dieser Zahl. Straße 20, Full House 30, Poker (vier Gleiche) 40, Generala 50 und doppelte Generala 100.",
+      "Straße, Full House oder Poker im ersten Wurf zählen 5 mehr. Eine Generala im ersten Wurf gewinnt das Spiel.",
+      "Sonst gewinnt die höchste Summe, wenn alles eingetragen ist."
+    ] },
+    "diezmil": { "name": "Zehntausend", "rules": [
+      "Würfle und friere mindestens einen Würfel ein, der Punkte bringt. Dann würfelst du mit den übrigen weiter oder hörst auf und trägst ein. Haben alle sechs gepunktet, löse sie und mach weiter.",
+      "Bringt ein Wurf keine Punkte, verlierst du die Punkte dieses Zugs.",
+      "Die 1 zählt 100 und die 5 zählt 50. Drei Einsen, {1000}. Jeder andere Dreierpasch, die Zahl mal 100. Jeder weitere gleiche Würfel verdoppelt. Straße von 1 bis 6, {1500}.",
+      "Um einzusteigen, brauchst du 500 Punkte in einem Zug.",
+      "Wer zuerst {10000} erreicht oder überschreitet, gewinnt."
+    ] },
+    "mentiroso": { "name": "Lügenwürfeln", "rules": [
+      "Würfle verdeckt, sieh nach und gib das Handy weiter. Dabei sagst du eine höhere Kombination an als die letzte, wahr oder nicht.",
+      "Von niedrig nach hoch: Paar, zwei Paare, Dreierpasch, Full House, Viererpasch und fünf Gleiche.",
+      "Der Nächste glaubt es oder deckt auf. War es gelogen, verliert der Lügner ein Leben. War es wahr, verliert es der Zweifler.",
+      "Wer es glaubt, deckt auf, ohne die Würfel zu zeigen, friert ein, was er behält, würfelt wieder verdeckt und sagt etwas Höheres an.",
+      "Alle beginnen mit 3 Leben oder so vielen, wie ihr wollt. Wer übrig bleibt, gewinnt."
+    ] },
+    "chancho": { "name": "Böse Eins", "rules": [
+      "Würfle, so oft du willst, und zähle zusammen.",
+      "Hörst du auf, trägst du die Summe des Zugs ein.",
+      "Fällt eine 1, verlierst du die Punkte dieses Zugs.",
+      "Wer zuerst 100 erreicht, gewinnt."
+    ] },
+    "barco": { "name": "Schiff, Kapitän und Mannschaft", "rules": [
+      "Drei Würfe pro Zug.",
+      "Du brauchst eine 6 (Schiff), eine 5 (Kapitän) und eine 4 (Mannschaft), in dieser Reihenfolge. Friere sie ein, sobald sie fallen.",
+      "Hast du alle drei, sind die anderen beiden Würfel deine Punkte. Hast du noch Würfe übrig, darfst du sie noch einmal werfen.",
+      "Fehlt eine davon, zählt der Zug 0.",
+      "Die höchste Summe gewinnt."
+    ] },
+    "alto": { "name": "Höchster Wurf", "rules": [
+      "Alle würfeln einmal.",
+      "Die höchste Summe gewinnt die Runde.",
+      "Bei Gleichstand wird noch einmal gewürfelt."
+    ] }
+  }
 }
 }

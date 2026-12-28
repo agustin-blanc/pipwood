@@ -394,7 +394,11 @@ function report() {                               // con tirada completa, todo; 
 }
 function spread(xs) {                                 // cada número cae debajo de su dado, sin encimarse
   const list = [...$('nums').children]; if (!list.length) return;
-  const gap = Math.max(48, list[0].offsetHeight * 1.06), lo = gap * .6, hi = W - gap * .6;
+  let gap = Math.max(48, list[0].offsetHeight * 1.06), hi = W - gap * .6;
+  const lo = gap * .6, ctl = $('ctl');
+  if (Hh > 520 && dice.some(d => d.ice) && ctl.offsetTop + ctl.offsetHeight / 2 + 74 > out.offsetTop) {   // en un celu bajo, el candado queda a la altura de los números
+    hi = W - edge.r - 72 - gap * .45; gap = Math.min(gap, (hi - lo) / Math.max(xs.length - 1, 1));
+  }
   for (let r = 0; r < 60; r++) {
     for (let i = 1; i < xs.length; i++) {
       const o = gap - (xs[i] - xs[i - 1]);
@@ -507,9 +511,9 @@ function note(t = Date.now()) {
   store('tiradas', JSON.stringify(past));
   if ($('log').open) list();
 }
-function holdFor(el, done, short) {                   // botón que solo actúa manteniéndolo apretado
+function holdFor(el, done, short, ms = 600) {         // botón que solo actúa manteniéndolo apretado
   let timer = 0;
-  const begin = () => { if (isDead(el)) return; clearTimeout(timer); el.classList.add('hold'); timer = setTimeout(() => { timer = 0; el.classList.remove('hold'); done(); }, 600); };
+  const begin = () => { if (isDead(el)) return; clearTimeout(timer); el.classList.add('hold'); timer = setTimeout(() => { timer = 0; el.classList.remove('hold'); done(); }, ms); };
   const stop = tell => { if (!timer) return; clearTimeout(timer); timer = 0; el.classList.remove('hold'); if (tell) short(); };
   const key = e => e.key === 'Enter' || e.key === ' ';
   el.addEventListener('pointerdown', e => { if (e.isPrimary && !e.button) begin(); });
@@ -627,7 +631,7 @@ function rollHidden() {
   wake();
 }
 function mix() {                                      // el sorteo, ya con los dados tapados
-  shake.mixed = true;
+  shake.mixed = true; rolled();
   dice.forEach((d, i) => {
     d.p = shake.to[i];
     if (d.ice) return;
@@ -869,6 +873,7 @@ function roll() {
   if (cup.on) return rollHidden();
   const r = plan();
   if (!r) return;
+  rolled();
   dice.forEach((d, i) => {
     const o = r.all[i];
     if (o.stone) return;
@@ -893,6 +898,7 @@ function finish() {
   did('roll');
   const c = frame(dice.length), to = tidy(c, dice);   // solo si la ventana cambió de tamaño en pleno tiro
   if (to) goTo(c, to);
+  if ($('score').open) paint();
 }
 
 // ---- Cantidad de dados ----
@@ -912,7 +918,7 @@ function lock() {
   if (!shake) save();                                 // tapados todavía no hay resultado: guarda mix()
 }
 function changed(c, to) {
-  try { localStorage.setItem('dados', dice.length); } catch (e) {}
+  store('dados', dice.length);
   full = false; goTo(c, to); report(); say(''); lock();
 }
 function settle() { if (tween && tween.to) dice.forEach((d, i) => d.p = tween.to[i]); }   // termina un corrimiento a medias
@@ -944,7 +950,8 @@ function size() {
   if (!W || !Hh) return;
   area = { l: 6 + edge.l, r: W - (Hh <= 520 ? 136 : 72) - edge.r, t: 8 + edge.t, b: Hh - out.offsetHeight - edge.b };
   area.cx = (area.l + area.r) / 2; area.cy = (area.t + area.b) / 2;
-  $('ctl').style.top = (Hh <= 520 ? area.cy : Math.max(area.cy, 275 + edge.t)) + 'px';
+  // separados de la columna de arriba; en un celu bajo, lo que se pueda sin que el candado caiga sobre los números
+  $('ctl').style.top = (Hh <= 520 ? area.cy : Math.max(area.cy, Math.min(Math.max(area.b - 137, 346 + edge.t), 376 + edge.t))) + 'px';
   settle(); tween = null;
   view = frame(dice.length);
   const to = !busy() && !cup.down && tidy(view, dice);
@@ -954,6 +961,261 @@ function size() {
 }
 const hit = e => dice.map(d => { const [x, y, k] = toPx(view, d.p); return [Math.hypot(e.clientX - x, e.clientY - y) / Math.max(44, 1.45 * k), d]; })
   .filter(a => a[0] < 1).sort((a, b) => a[0] - b[0]).map(a => a[1])[0];
+
+// ---- Anotador: guarda puntos, muestra reglas y prepara la mesa. No sabe de turnos ni de tiros ----
+const LIVES = 3, MOST = 6, TEAM = 6, NAME = 8;        // vidas del mentiroso: las de siempre y el máximo; máximo de jugadores y de letras por nombre
+const GAMES = [                                       // n y cup: cómo queda la mesa al elegirlo. Nombres y reglas, en i18n.json
+  { id: 'libre', kind: 'sum' }, { id: 'generala', n: 5, kind: 'cat' }, { id: 'diezmil', n: 6, kind: 'sum' }, { id: 'mentiroso', n: 5, cup: true, kind: 'lives' },
+  { id: 'chancho', n: 1, kind: 'sum' }, { id: 'barco', n: 5, kind: 'sum' }, { id: 'alto', n: 2, kind: 'sum' }].map(g => ({ ...g, ...T.games[g.id] }));
+const at = (t, n) => t.replace('{n}', n);
+const CATS = [...[1, 2, 3, 4, 5, 6].map(n => ({ n, name: at(T.ones, n), opts: [1, 2, 3, 4, 5].map(k => k * n) })),
+  ...T.cats.map((name, i) => ({ name, long: i > 3 ? T.double : name, opts: [[20, 25], [30, 35], [40, 45], [50], [100]][i] }))];
+const NF = new Intl.NumberFormat([document.documentElement.lang, 'es'], { useGrouping: 'always' });   // Chrome no trae euskera: sin el segundo, usaría la coma
+const num = n => (n < 0 ? '−' : '') + NF.format(Math.abs(n));
+const safe = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let names = ['', ''], book = { id: 'libre', s: [] }, used = true;   // used: la tirada a la vista ya se anotó, o es de antes de empezar
+try { const a = JSON.parse(store('nombres')); if (Array.isArray(a) && a.length) names = a.slice(0, TEAM).map(n => String(n).slice(0, NAME)); } catch (e) {}
+try {
+  const { used: u, ...b } = JSON.parse(store('anotador')), g = GAMES.find(g => g.id === b.id), int = v => Number.isInteger(v);
+  if (g && Array.isArray(b.s) && (g.kind === 'lives' ? b.max > 0 && b.max <= MOST && b.s.every(v => int(v) && v >= 0 && v <= b.max) : b.s.every(s => Array.isArray(s) && s.every(v => v === null || int(v))))) { book = b; used = u !== false; }
+} catch (e) {}
+let lives = Math.min(MOST, Math.max(1, +store('vidas') || LIVES));   // con cuántas se arranca: recuerda la última elección
+const gameOf = id => GAMES.find(g => g.id === id), game = () => gameOf(book.id);
+const blank = () => game().kind === 'lives' ? book.max : [];
+const has = i => game().kind === 'lives' ? book.s[i] !== book.max : book.s[i].some(v => v != null);
+const played = () => names.some((_, i) => has(i));
+const total = i => game().kind === 'lives' ? book.s[i] : book.s[i].reduce((a, v) => a + (v || 0), 0);
+const called = i => names[i] || at(T.player, i + 1), brief = i => names[i] || at(T.seat, i + 1);
+const even = () => { while (book.s.length < names.length) book.s.push(blank()); book.s.length = names.length; };
+even();
+const leads = i => { const t = names.map((_, j) => total(j)), top = Math.max(...t); return played() && t[i] === top && t.some(v => v < top); };
+
+function keep() {
+  store('nombres', JSON.stringify(names)); store('anotador', JSON.stringify({ ...book, used }));
+  $('tally').classList.toggle('on', book.id !== 'libre' || played());
+}
+function rolled() { used = false; keep(); }
+function hints() {                                    // lo que valen los dados de la mesa en cada categoría
+  if (used || !full || busy() || cup.down || dice.length !== 5) return [];
+  const c = [0, 0, 0, 0, 0, 0, 0], got = Array(11).fill(0);
+  dice.forEach(d => c[d.val]++);
+  for (let n = 1; n < 7; n++) got[n - 1] = c[n] * n;
+  const top = Math.max(...c), run5 = [[1, 2, 3, 4, 5], [2, 3, 4, 5, 6], [1, 3, 4, 5, 6]].some(r => r.every(n => c[n]));
+  if (run5) got[6] = 20;
+  if (top === 3 && c.includes(2)) got[7] = 30;
+  if (top >= 4) got[8] = 40;
+  if (top === 5) { got[9] = 50; if (book.s.some(s => s[9] > 0)) got[10] = 100; }
+  return got;
+}
+
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C5.5 15.6 3 12.5 3 9a4.7 4.7 0 0 1 9-2 4.7 4.7 0 0 1 9 2c0 3.5-2.5 6.6-9 11.3z"/></svg>';
+const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+// Medir y ajustar en el cuadro siguiente: hacerlo dentro del ResizeObserver da el error "ResizeObserver loop"
+const soon = f => { let q = 0; return () => { if (!q) q = requestAnimationFrame(() => { q = 0; f(); }); }; };
+function tier() {                                     // si algún nombre no entra en su columna, se alternan en dos alturas
+  const wide = [...$('sheet').querySelectorAll('th .who span')].some(s => {
+    const r = document.createRange(); r.selectNodeContents(s);
+    return r.getBoundingClientRect().width > s.closest('th').clientWidth - 6;
+  });
+  $('sheet').classList.toggle('tier', wide);
+}
+let picking = false;                                  // la lista de juegos está a la vista, en lugar de la planilla
+function paint() {
+  const g = game(), on = played();
+  $('game').querySelector('span').textContent = g.name;
+  $('game').setAttribute('aria-expanded', picking);
+  $('how').hidden = !g.rules;
+  $('end').hidden = g.id === 'libre' && !on;
+  $('games').hidden = !picking; $('sheet').hidden = picking;
+  $('games').innerHTML = (on ? `<p>${T.locked}</p>` : '') + GAMES.map(o =>
+    `<div><button type="button" data-go="${o.id}" aria-disabled="${on && o !== g}"${o === g ? ' aria-current="true"' : ''}><b>${o.name}</b><small>${o.n ? o.n > 1 ? at(o.cup ? T.dieCup : T.dieMany, o.n) : T.dieOne : T.asIs}</small></button>${o.rules ? `<button type="button" class="pill" data-rules="${o.id}" aria-label="${T.rules}: ${o.name}">${T.rules}</button>` : ''}</div>`).join('');
+  const head = `${names.map((_, i) => `<th scope="col"><button type="button" class="who${leads(i) ? ' lead' : ''}" data-who="${i}" aria-label="${safe(called(i))}: ${num(total(i))}${leads(i) ? ', ' + T.first : ''}"><span>${safe(brief(i))}</span><b${Math.abs(total(i)) > 9999 ? ' class="long"' : ''}>${num(total(i))}</b></button></th>`).join('')}`;
+  $('sheet').className = `${g.kind} p${names.length}${g.kind === 'lives' ? ' l' + book.max : ''}`;
+  if (g.kind === 'lives') {
+    $('sheet').innerHTML = `<div class="start"><span>${T.livesEach}</span><button type="button" class="pill" data-lives="-1" aria-disabled="${on || book.max <= 1}" aria-label="${T.livesLess}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b role="status">${book.max}</b><button type="button" class="pill" data-lives="1" aria-disabled="${on || book.max >= MOST}" aria-label="${T.livesMore}">${PLUS}</button></div>` + names.map((_, i) => `<div class="life${total(i) ? '' : ' gone'}${leads(i) ? ' lead' : ''}"><button type="button" class="who" data-who="${i}"><span>${safe(called(i))}</span></button><div role="group" aria-label="${safe(called(i))}, ${T.lives}: ${total(i)}">${
+      Array.from({ length: book.max }, (_, k) => `<button type="button" class="${k < total(i) ? 'full' : ''}" data-life="${i}" data-up="${k < total(i) ? '' : 1}" aria-label="${k < total(i) ? T.loseLife : T.gainLife}">${HEART}</button>`).join('')}</div><b>${total(i)}</b></div>`).join('');
+  } else if (g.kind === 'cat') {
+    const h = hints();
+    $('sheet').innerHTML = `<table><thead><tr><td></td>${head}</tr></thead><tbody>${CATS.map((c, r) =>
+      `<tr${h[r] ? ' class="hot"' : ''}><th scope="row"><span>${c.n ? mini([c.n, 0]) : c.name}</span>${h[r] ? `<i>${h[r]}</i>` : ''}</th>${names.map((_, i) => {
+        const v = book.s[i][r]; return `<td><button type="button" data-cell="${i},${r}" aria-label="${safe(called(i))}, ${c.long || c.name}: ${v == null ? T.open : v || T.struck}">${v == null ? '' : v || '<s></s>'}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+  } else {
+    const most = Math.max(1, ...book.s.map(s => s.length)), rows = [];
+    for (let r = most - 1; r >= 0; r--) rows.push(`<tr><th scope="row">${r + 1}</th>${names.map((_, i) =>
+      `<td>${r < book.s[i].length ? `<button type="button" data-cell="${i},${r}" aria-label="${safe(called(i))}, ${at(T.round, r + 1)}: ${num(book.s[i][r])}">${num(book.s[i][r])}</button>` : ''}</td>`).join('')}</tr>`);
+    $('sheet').innerHTML = `<table><thead><tr><td></td>${head}</tr><tr class="new"><td></td>${names.map((_, i) => `<td><button type="button" data-cell="${i},${book.s[i].length}" aria-label="${T.write}: ${safe(called(i))}">${PLUS}</button></td>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  }
+  tier(); keep();
+}
+function scored() {                                   // al anotar se sueltan los congelados y la tirada deja de resaltarse
+  used = true;
+  if (dice.some(d => d.ice)) melt();
+  paint();
+}
+
+// Mesa del juego elegido. En plena tirada espera a que termine
+function prepare(n, on) {
+  clearTimeout(prepare.t);
+  if (busy()) { prepare.t = setTimeout(() => prepare(n, on), 120); return; }
+  if (cup.down) reveal();
+  dice.forEach(d => d.ice = false);
+  while (dice.length < n) add();
+  while (dice.length > n) remove();
+  cup.on = on; used = true;
+  report(); lock(); wake();
+}
+function choose(id) {
+  if (played() && id !== book.id) return;
+  picking = false;
+  if (id !== book.id) { book = { id, s: [], max: id === 'mentiroso' ? lives : undefined }; even(); const g = game(); if (g.n) prepare(g.n, !!g.cup); }
+  paint(); $('score').scrollTop = 0;
+}
+function rules(id) {
+  const g = gameOf(id);
+  $('rulesT').textContent = g.name;
+  $('law').innerHTML = g.rules.map(r => `<li>${r.replace(/\{(\d+)\}/g, (_, n) => num(+n))}</li>`).join('');
+  panel($('rules'));
+}
+
+// Hoja chica para anotar o corregir: valores posibles en generala, números en el resto
+let slot = null;
+function put(i, r) {
+  const old = book.s[i][r], g = game();
+  slot = { i, r, old, txt: old == null ? '' : String(old) };
+  $('put').classList.toggle('keys', g.kind === 'sum');
+  if (g.kind === 'cat') {
+    const c = CATS[r], h = hints()[r];
+    $('putT').textContent = `${called(i)} · ${c.long || c.name}`;
+    const served = r > 5 && r < 9;
+    $('pad').innerHTML = `<div class="opts">${c.opts.map((v, k) => `<button type="button" data-v="${v}" class="${(old != null ? v === old : v === h) ? 'best' : ''}"><b>${v}</b>${served && k ? `<small>${T.served}</small>` : ''}</button>`).join('')}</div>
+      <div class="acts"><button type="button" class="pill" data-v="0">${T.strike}</button>${old != null ? `<button type="button" class="pill" data-v="">${T.clear}</button>` : ''}</div>`;
+  } else {
+    $('putT').textContent = `${called(i)} · ${at(T.round, r + 1)}`;
+    const extra = g.id === 'libre' ? `<button type="button" data-k="-" aria-label="${T.sign}">±</button>` : g.id === 'diezmil' ? '<button type="button" data-k="00">00</button>' : '<span></span>';
+    $('pad').innerHTML = `<output id="typed"></output><div class="nums">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join('')}${extra}<button type="button" data-k="0">0</button><button type="button" data-k="x" aria-label="${T.back}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12v14H9l-6-7zM12.5 9.500l5 5M17.5 9.500l-5 5"/></svg></button></div>
+      <div class="acts">${old != null ? `<button type="button" class="pill" data-v="">${T.drop}</button>` : ''}<button type="button" class="pill main" id="okay">${T.write}</button></div>`;
+    slot.fresh = true; typed();
+  }
+  panel($('put'));
+}
+function typed() {
+  $('typed').textContent = slot.txt === '' || slot.txt === '-' ? (slot.txt ? '−' : '0') : num(+slot.txt);
+  $('typed').classList.toggle('dim', slot.txt === '');
+  dead($('okay'), !/\d/.test(slot.txt));
+}
+function key(k) {
+  let t = slot.txt;
+  if (k === '-') t = t.startsWith('-') ? t.slice(1) : '-' + t;
+  else if (k === 'x') t = t.slice(0, -1);
+  else { if (slot.fresh) t = ''; if (t.replace('-', '').length + k.length <= 5) t = (t + k).replace(/^(-?)0+(?=\d)/, '$1'); }
+  slot.fresh = false; slot.txt = t; typed();
+}
+function write(v) {                                   // null = dejar libre; en suma por ronda, quitar esa ronda
+  const { i, r } = slot, s = book.s[i];
+  if (game().kind === 'cat') { while (s.length < CATS.length) s.push(null); s[r] = v; }
+  else if (v == null) s.splice(r, 1); else s[r] = v;
+  $('put').close(); scored();
+}
+
+// Jugadores: arriba de todo, para que el teclado no los tape
+function team(focus = -1) {
+  $('roster').innerHTML = names.map((n, i) => `<div><input type="text" maxlength="${NAME}" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="${safe(n)}" placeholder="${at(T.player, i + 1)}" aria-label="${T.nickname}, ${at(T.player, i + 1)}" data-i="${i}"><button type="button" data-out="${i}" aria-disabled="${names.length < 2 || has(i)}" aria-label="${T.removeOne}: ${safe(called(i))}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>`).join('');
+  $('join').hidden = names.length >= TEAM;
+  if (!$('who').open) panel($('who'));
+  if (focus >= 0) { const f = $('roster').querySelectorAll('input')[focus]; f.focus(); f.select(); }
+}
+function scoreboard(slowly) {                               // conecta los botones
+  $('tally').addEventListener('click', () => { drop(); picking = false; paint(); panel($('score')); $('score').scrollTop = 0; });
+  $('game').addEventListener('click', () => { picking = !picking; paint(); $('score').scrollTop = 0; });
+  $('how').addEventListener('click', () => rules(book.id));
+  $('team').addEventListener('click', () => team());
+  slowly($('end'), () => { book = { id: 'libre', s: [] }; even(); picking = false; paint(); $('score').focus(); }, 1500);
+  $('score').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || isDead(b)) return;
+    const { go, rules: law, who, cell, life, up, lives: step } = b.dataset;
+    if (go) choose(go); else if (law) rules(law); else if (who) team(+who); else if (cell) put(...cell.split(',').map(Number));
+    else if (step) { book.max = lives = book.max + +step; store('vidas', lives); book.s = names.map(() => book.max); paint(); }   // solo antes de perder la primera
+    else if (life) { book.s[life] += up ? 1 : -1; scored(); }
+  });
+  $('put').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || isDead(b)) return;
+    if (b.dataset.k) key(b.dataset.k);
+    else if (b.dataset.v != null) write(b.dataset.v === '' ? null : +b.dataset.v);
+    else if (b.id === 'okay') write(+slot.txt);
+  });
+  $('put').addEventListener('keydown', e => {
+    if (game().kind !== 'sum' || e.target.closest('button') && e.key === 'Enter') return;
+    if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('x'); else if (e.key === 'Enter' && /\d/.test(slot.txt)) write(+slot.txt);
+  });
+  $('roster').addEventListener('input', e => { names[e.target.dataset.i] = e.target.value.trim(); keep(); });
+  $('roster').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('roster').addEventListener('click', e => {
+    const b = e.target.closest('[data-out]'); if (!b || isDead(b)) return;
+    names.splice(b.dataset.out, 1); book.s.splice(b.dataset.out, 1); keep(); team();
+  });
+  $('join').addEventListener('click', () => { names.push(''); even(); keep(); team(names.length - 1); });
+  new ResizeObserver(soon(tier)).observe($('sheet'));
+  $('ready').addEventListener('click', () => $('who').close());
+  $('who').addEventListener('close', paint);
+  $('score').addEventListener('close', () => {       // un juego prendió el cubilete por primera vez: se explica igual que con su botón
+    if (cup.on && !cup.down && !busy() && !tour && store('guia-cubilete') !== '1') welcome('cup');
+  });
+  paint();
+}
+
+// ---- Paneles: deslizar hacia abajo para cerrar ----
+// Si todo entra, desde cualquier lado. Si hay scroll, solo desde la parte fija de arriba
+let ate = false;                                      // el dedo deslizó: el toque que llega al soltar no cuenta
+addEventListener('pointerdown', () => { ate = false; }, true);
+addEventListener('click', e => { if (ate && e.detail) { ate = false; e.stopPropagation(); e.preventDefault(); } }, true);
+function slides(d) {
+  const fix = d.querySelector('.fix'), head = d.querySelector('header');
+  const fit = () => {
+    if (!d.open) return;
+    d.classList.toggle('fits', d.scrollHeight <= d.clientHeight + 1);
+    d.style.setProperty('--fix', (fix.offsetHeight || head.offsetHeight) + 'px');
+  };
+  const ro = new ResizeObserver(soon(fit)); ro.observe(d); for (const c of d.children) ro.observe(c); ro.observe(head);
+  let g = null, gone = 0;
+  const back = () => { d.style.transition = d.style.transform = ''; d.style.removeProperty('--dim'); };
+  d.addEventListener('close', () => { clearTimeout(gone); gone = 0; g = null; back(); });
+  d.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button || gone) return;
+    const b = d.getBoundingClientRect();
+    if (e.clientY < b.top || e.clientX < b.left || e.clientX > b.right) return;
+    const still0 = e.target.closest(fix.offsetHeight ? '.fix,thead' : 'header,thead');
+    if (d.classList.contains('fits') || still0) g = { id: e.pointerId, x: e.clientX, y: e.clientY, el: e.target, on: false, past: [] };
+  });
+  d.addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.on) {
+      if (Math.abs(dx) > 12 && Math.abs(dx) > dy || dy < -12) { g = null; return; }
+      if (dy < 8) return;
+      g.on = ate = true; g.y += 8;
+      const b = g.el.closest('button'); if (b) b.dispatchEvent(new Event('pointercancel'));   // corta el que se mantiene apretado
+      try { d.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    const y = Math.max(e.clientY - g.y, 0), now = performance.now();
+    g.past = [...g.past.filter(p => now - p[0] < 100), [now, y]];
+    d.style.transition = 'none'; d.style.transform = `translateY(${y}px)`;
+    d.style.setProperty('--dim', Math.max(1 - y / d.offsetHeight, 0));
+  });
+  const end = ok => e => {
+    if (!g || e.pointerId !== g.id) return;
+    const { on, past } = g, y = on ? Math.max(e.clientY - g.y, 0) : 0; g = null;
+    if (!on) return;
+    setTimeout(() => { ate = false; }, 350);
+    const [t0, y0] = past[0] || [0, y], v = (y - y0) / Math.max(performance.now() - t0, 16);
+    if (ok && (y > Math.min(140, d.offsetHeight * .35) || y > 24 && v > .45)) {
+      if (still.matches) return d.close();
+      d.style.transition = 'transform .18s ease-in'; d.style.transform = 'translateY(100%)'; d.style.setProperty('--dim', 0);
+      gone = setTimeout(() => d.close(), 180);
+    } else { d.style.transition = still.matches ? '' : 'transform .2s ease-out'; d.style.transform = ''; d.style.removeProperty('--dim'); }
+  };
+  d.addEventListener('pointerup', end(true)); d.addEventListener('pointercancel', end(false));
+}
 
 if (navigator.standalone) document.documentElement.classList.add('app');
 
@@ -1033,20 +1295,25 @@ try {
     cup.on = !cup.on; lock();
     if (cup.on && store('guia-cubilete') !== '1') welcome('cup');
   });
-  const slowly = (el, done) => {                      // con un toque corto, el botón mismo avisa que hay que mantener
+  const slowly = (el, done, ms) => {                  // con un toque corto, el botón mismo avisa que hay que mantener
     const t = el.firstChild, name = t.textContent; let timer = 0;
-    holdFor(el, done, () => { t.textContent = T.hold; clearTimeout(timer); timer = setTimeout(() => { t.textContent = name; }, 1600); });
+    const later = () => { clearTimeout(timer); if (t.textContent !== name) timer = setTimeout(() => { t.textContent = name; }, 1600); };
+    holdFor(el, () => { clearTimeout(timer); t.textContent = name; done(); }, () => { t.textContent = T.hold; later(); }, ms);
+    for (const n of ['pointerdown', 'keydown']) el.addEventListener(n, () => clearTimeout(timer));   // mientras se aprieta, el texto no cambia
+    for (const n of ['pointerup', 'pointerleave', 'pointercancel', 'blur', 'keyup']) el.addEventListener(n, later);
   };
   slowly($('wipe'), () => { past = []; store('tiradas', '[]'); list(); $('log').focus(); });
   $('past').addEventListener('click', () => { drop(); list(); panel($('log')); });
   $('info').addEventListener('click', () => { drop(); panel($('about')); });
-  for (const d of [$('log'), $('about'), $('qr')]) {           // se cierran con la X o tocando afuera, si el toque también empezó afuera
+  for (const d of ['about', 'qr', 'log', 'score', 'rules', 'put', 'who'].map($)) {   // se cierran con la X o tocando afuera, si el toque también empezó afuera
     let out0 = false;
-    const outside = e => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientY < b.top || e.clientX < b.left || e.clientX > b.right); };
+    if (d.id !== 'who') slides(d);                    // ese baja desde arriba
+    const outside = e => { const b = d.getBoundingClientRect(); return e.target === d && (e.clientY < b.top || e.clientY > b.bottom || e.clientX < b.left || e.clientX > b.right); };
     d.querySelector('.shut').addEventListener('click', () => d.close());
     d.addEventListener('pointerdown', e => { out0 = outside(e); });
     d.addEventListener('click', e => { if (out0 && outside(e)) d.close(); out0 = false; });
   }
+  scoreboard(slowly);
   $('about').addEventListener('close', () => { $('langs').open = false; });
   $('skip').addEventListener('click', () => endTour(false));
   slowly($('again'), () => {                          // suelta los congelados: que no sea por error

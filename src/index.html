@@ -44,14 +44,15 @@
 <button id="snd" type="button" aria-label="{{mute}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <button id="past" type="button" aria-label="{{history}}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.3M3.5 3.8v4.5H8M12 7.5V12l3.2 2"/></svg></button>
 <button id="hide" type="button" aria-label="{{cup}}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l2.6 14H5.4zM3.5 20.5h17M7.3 8h9.4"/></svg></button>
+<button id="tally" type="button" aria-label="{{score}}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5v14M10 5v14M14.5 5v14M19 5v14M2.5 16.5l19-9"/></svg></button>
 </div>
 <p id="toast" role="status"></p>
 <div id="finger" aria-hidden="true" hidden></div>
 <div id="coach" hidden><p role="status"></p><div><span aria-hidden="true"></span><button id="skip" type="button">{{skip}}</button></div></div>
 <dialog id="about" tabindex="-1" aria-labelledby="aboutT">
-<header><h1 id="aboutT">Pipwood</h1><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="fix"><header><h1 id="aboutT">Pipwood</h1><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
 <p>{{lead}}</p>
-<div class="pair"><button id="send" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9.5h14V11h-1"/></svg><span>{{share}}</span></button><button id="code" type="button" aria-label="{{qr}}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2M17 20h3v-1"/></svg><span>QR</span></button></div>
+<div class="pair"><button id="send" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3l4.5 4.5M6 11H5v9.5h14V11h-1"/></svg><span>{{share}}</span></button><button id="code" type="button" aria-label="{{qr}}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM20 14v2M17 20h3v-1"/></svg><span>QR</span></button></div></div>
 <dl>
 <div><dt>{{tap}}</dt><dd>{{tapDo}}</dd></div>
 <div><dt>{{holdDie}}</dt><dd>{{holdDieDo}}</dd></div>
@@ -66,13 +67,32 @@
 <footer><span>{{by}}</span><a href="https://github.com/agustin-blanc/pipwood" target="_blank" rel="noopener">{{code}}</a><a href="https://github.com/agustin-blanc/pipwood/issues" target="_blank" rel="noopener">{{report}}</a></footer>
 </dialog>
 <dialog id="qr" tabindex="-1" aria-label="{{qr}}">
-<header><h2>Pipwood</h2><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="fix"><header><h2>Pipwood</h2><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header></div>
 <img src="/qr.svg?v={{v}}" width="280" height="280" alt="{{site}}">
 <p>{{qrHint}}</p>
 </dialog>
 <dialog id="log" tabindex="-1" aria-labelledby="logT">
-<header><h2 id="logT">{{history}}</h2><button id="wipe" type="button" aria-label="{{eraseLabel}}"><span>{{erase}}</span></button><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="fix"><header><h2 id="logT">{{history}}</h2><button id="wipe" type="button" aria-label="{{eraseLabel}}"><span>{{erase}}</span></button><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header></div>
 <ol id="rows"></ol><p id="none">{{none}}</p>
+</dialog>
+<dialog id="score" tabindex="-1" aria-labelledby="scoreT">
+<div class="fix"><header><h2 id="scoreT">{{score}}</h2><button id="end" type="button" aria-label="{{endLabel}}"><span>{{end}}</span></button><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div class="bar"><button id="game" type="button" aria-expanded="false"><span></span><svg class="down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><button id="how" class="pill" type="button">{{rules}}</button><button id="team" class="pill" type="button" aria-label="{{players}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.4-4 3-6 6.5-6s6.1 2 6.5 6M19 8v6M16 11h6"/></svg></button></div></div>
+<div id="games" hidden></div>
+<div id="sheet"></div>
+</dialog>
+<dialog id="rules" tabindex="-1" aria-labelledby="rulesT">
+<div class="fix"><header><h2 id="rulesT"></h2><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header></div>
+<h3>{{usual}}</h3><ul id="law"></ul>
+</dialog>
+<dialog id="put" tabindex="-1" aria-labelledby="putT">
+<div class="fix"><header><h2 id="putT"></h2><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header></div>
+<div id="pad"></div>
+</dialog>
+<dialog id="who" tabindex="-1" aria-labelledby="whoT">
+<header><h2 id="whoT">{{players}}</h2><button class="shut" type="button" aria-label="{{close}}"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div id="roster"></div>
+<div class="acts"><button id="join" class="pill" type="button">{{join}}</button><button id="ready" class="pill main" type="button">{{ready}}</button></div>
 </dialog>
 <div id="out"><p id="hint"></p><div id="nums" aria-hidden="true"></div><p id="sum" aria-hidden="true"></p><p id="say" role="status"></p></div>
 <script id="t" type="application/json">{{strings}}</script>

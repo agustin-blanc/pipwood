@@ -10,6 +10,7 @@
 - Hold a die to freeze it while the rest are rolled.
 - Cover the roll with a dice cup, hold to peek, swipe to uncover.
 - See each number, the total and the last ten rolls.
+- Keep score for up to six players: free scoring, or a sheet for Generala, Ten Thousand, Liar's Dice, Pig, Ship, Captain and Crew, or High Roll. Picking a game sets up its dice and shows how it is usually played.
 - Share it from the phone's own menu, or show a QR code to people at the table.
 - In Spanish (Argentina and Spain), Catalan, Galician, Basque, English, Portuguese (Portugal and Brazil), French, Italian and German.
 
@@ -19,7 +20,9 @@ No dependencies. One WebGL fragment shader draws the table, the dice and the cup
 
 The first visit stores every file on the device. From then on the app opens from that copy, with or without a connection. Each time it is opened it looks for a new version in the background. The new version applies on the spot if nothing has been touched yet, or else the next time. On iPhone and iPad the installed app keeps its own copy, apart from Safari, so it needs one online launch from its icon.
 
-The table, settings and history stay in the browser. There are no accounts, cookies or analytics. Nothing is loaded from other sites.
+The score sheet only keeps points: it does not track turns or rolls, so every house can play its own way.
+
+The table, settings, history and scores stay in the browser. There are no accounts, cookies or analytics. Nothing is loaded from other sites.
 
 ## Run it
 
@@ -33,8 +36,8 @@ This writes the site to `dist/`. Serve that folder with any static server.
 
 | File | What it holds |
 | --- | --- |
-| `src/app.js` | Shader, movement, sound and gestures |
-| `src/i18n.json`, `src/flags.json` | Every text and flag, by language |
+| `src/app.js` | Shader, movement, sound, gestures and score sheet |
+| `src/i18n.json`, `src/flags.json` | Every text, game rule and flag, by language |
 | `src/index.html`, `src/style.css` | Page and styles |
 | `src/sw.js` | Offline support. To reuse it elsewhere, set the cache name and the file list |
 | `src/start.js` | Opens the right language |
