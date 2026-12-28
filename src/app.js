@@ -527,6 +527,12 @@ function toast(text, ms) {                             // solo cuando un gesto n
   clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), ms);
 }
 
+let stocked = false;                                   // ya se guardó todo para usarla sin internet
+function announce() {                                 // lo avisa una sola vez, sin pisar la bienvenida
+  if (!stocked || tour || store('sin-red') === '1') return;
+  store('sin-red', '1'); toast(T.offline, 4000);
+}
+
 // ---- Bienvenida: se aprende haciendo, una sola vez por teléfono ----
 const GUIDES = {
   main: { key: 'guia', steps: [
@@ -570,6 +576,7 @@ function endTour(ok) {
   document.body.classList.remove('tour');
   $('finger').hidden = true;
   $('coach').hidden = !ok;
+  setTimeout(announce, ok ? 1500 : 0);
   if (!ok) return;
   $('coach').classList.add('ok'); $('coach').querySelector('p').textContent = T.done;
   welcome.t = setTimeout(() => { $('coach').hidden = true; }, 1300);
@@ -627,6 +634,7 @@ function mix() {                                      // el sorteo, ya con los d
     d.val = d6(); d.rolled = true;
     d.q = mul(turn(Y, Math.floor(rnd(0, 4)) * H + rnd(-.5, .5)), UP[d.val]);
   });
+  save();
 }
 function stir(now) {
   shake.t0 = shake.t0 || now;
@@ -692,18 +700,23 @@ function melt() {
   report(); lock(); wake();
 }
 
-// ---- La mesa queda guardada: si la página se recarga, se sigue donde estaba ----
-const LASTS = 6 * 3600e3;                             // pasado ese rato sin tocarla, arranca limpia
-function save() {
-  const to = tween && tween.to;
-  store('mesa', JSON.stringify({ t: Date.now(), full, cup: [cup.on, cup.down, cup.when],
-    d: dice.map((d, i) => ({ val: d.val, ice: !!d.ice, rolled: !!d.rolled, p: to ? to[i] : d.p, q: d.q })) }));
+// ---- La mesa queda guardada: si el teléfono cierra la app, se sigue donde estaba ----
+const FORMAT = 1;                                     // subirlo si cambia lo que se guarda: lo de otro formato se descarta
+function save() {                                     // una tirada en curso se guarda ya terminada: el resultado se sortea al empezar
+  const to = tween && tween.to, hid = !!shake;
+  const at = (d, i) => {
+    const o = run && run.all[i];
+    return o && !o.stone ? { p: [o.x, rest(o.q1), o.z], q: o.q1 } : { p: to ? to[i] : d.p, q: d.q };
+  };
+  store('mesa', JSON.stringify({ v: FORMAT, t: Date.now(), full: full || !!busy(), run: !!run,
+    cup: [cup.on, cup.down || hid, hid ? Date.now() : cup.when],
+    d: dice.map((d, i) => ({ val: d.val, ice: !!d.ice, rolled: !!d.rolled, ...at(d, i) })) }));
 }
 function saved() {
   try {
-    const m = JSON.parse(store('mesa')), nums = (a, n) => Array.isArray(a) && a.length === n && a.every(Number.isFinite);
+    const m = JSON.parse(store('mesa')), nums = (a, n) => Array.isArray(a) && a.length === n && a.every(x => Number.isFinite(x) && Math.abs(x) < 99);
     const good = d => nums(d.p, 3) && nums(d.q, 4) && Math.hypot(...d.q) > .5 && (!d.rolled || [1, 2, 3, 4, 5, 6].includes(d.val));
-    if (store('guia') === '1' && Date.now() - m.t < LASTS && m.d.length > 0 && m.d.length <= MAX && m.d.every(good)) return m;
+    if (store('guia') === '1' && (m.v || 1) === FORMAT && m.t > 0 && Array.isArray(m.cup) && m.d.length > 0 && m.d.length <= MAX && m.d.every(good)) return m;
   } catch (e) {}
   return null;
 }
@@ -896,7 +909,7 @@ function lock() {
   dead(thaw, off); thaw.hidden = !dice.some(d => d.ice);
   coach();
   if (thaw.hidden) { $('tip').classList.remove('on'); thaw.classList.remove('blink'); }
-  if (!busy()) save();
+  if (!shake) save();                                 // tapados todavía no hay resultado: guarda mix()
 }
 function changed(c, to) {
   try { localStorage.setItem('dados', dice.length); } catch (e) {}
@@ -953,6 +966,7 @@ try {
   size();
   while (dice.length < n) add();
   if (tween) { settle(); view = tween.b; tween = null; }
+  if (before && before.run) note(before.t);           // se cortó en plena tirada: faltaba anotarla
   lock();
   addEventListener('resize', size);
   new ResizeObserver(() => { if (cv.clientWidth !== W || cv.clientHeight !== Hh) size(); }).observe(cv);
@@ -1084,5 +1098,9 @@ $('send').addEventListener('click', async () => {
 $('code').addEventListener('click', () => panel($('qr')));
 $('langs').addEventListener('toggle', () => { if ($('langs').open) $('langs').scrollIntoView({ block: 'end', behavior: still.matches ? 'auto' : 'smooth' }); });
 for (const a of $('langs').querySelectorAll('a')) a.addEventListener('click', () => store('idioma', a.dataset.code));
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+  navigator.serviceWorker.ready.then(() => { stocked = true; announce(); });   // solo llega si se guardaron todos los archivos
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // pide que no se borre lo guardado; si no lo conceden, sigue igual
 }

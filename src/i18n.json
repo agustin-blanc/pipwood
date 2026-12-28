@@ -59,6 +59,7 @@
   "no3d": "No cargó el dado 3D. Tocá igual para tirar",
   "share": "Compartir",
   "copied": "Link copiado",
+  "offline": "Lista para usar sin conexión",
   "qr": "Mostrar código QR",
   "qrHint": "Que lo escaneen con la cámara y ya pueden jugar."
 },
@@ -122,6 +123,7 @@
   "no3d": "No se ha cargado el dado 3D. Toca igualmente para tirar",
   "share": "Compartir",
   "copied": "Enlace copiado",
+  "offline": "Lista para usar sin conexión",
   "qr": "Mostrar código QR",
   "qrHint": "Que lo escaneen con la cámara y ya pueden jugar."
 },
@@ -185,6 +187,7 @@
   "no3d": "El dau 3D no s’ha carregat. Toca igualment per tirar",
   "share": "Comparteix",
   "copied": "Enllaç copiat",
+  "offline": "A punt per fer servir sense connexió",
   "qr": "Mostra el codi QR",
   "qrHint": "Que l’escanegin amb la càmera i ja poden jugar."
 },
@@ -248,6 +251,7 @@
   "no3d": "Non se cargou o dado 3D. Toca igualmente para tirar",
   "share": "Compartir",
   "copied": "Ligazón copiada",
+  "offline": "Lista para usar sen conexión",
   "qr": "Mostrar o código QR",
   "qrHint": "Que o escaneen coa cámara e xa poden xogar."
 },
@@ -311,6 +315,7 @@
   "no3d": "3D dadoa ez da kargatu. Ukitu hala ere botatzeko",
   "share": "Partekatu",
   "copied": "Esteka kopiatuta",
+  "offline": "Konexiorik gabe erabiltzeko prest",
   "qr": "Erakutsi QR kodea",
   "qrHint": "Kamerarekin eskaneatu eta jolasteko prest."
 },
@@ -374,6 +379,7 @@
   "no3d": "The 3D die did not load. Tap anyway to roll",
   "share": "Share",
   "copied": "Link copied",
+  "offline": "Ready to use offline",
   "qr": "Show QR code",
   "qrHint": "Have them scan it with their camera and start playing."
 },
@@ -437,6 +443,7 @@
   "no3d": "O dado 3D não carregou. Toca na mesma para lançar",
   "share": "Partilhar",
   "copied": "Ligação copiada",
+  "offline": "Pronta a usar sem ligação",
   "qr": "Mostrar código QR",
   "qrHint": "Basta lerem o código com a câmara para começar a jogar."
 },
@@ -500,6 +507,7 @@
   "no3d": "O dado 3D não carregou. Toque mesmo assim para lançar",
   "share": "Compartilhar",
   "copied": "Link copiado",
+  "offline": "Pronta para usar sem conexão",
   "qr": "Mostrar QR code",
   "qrHint": "É só escanear com a câmera para começar a jogar."
 },
@@ -563,6 +571,7 @@
   "no3d": "Le dé 3D n’a pas chargé. Touchez quand même pour lancer",
   "share": "Partager",
   "copied": "Lien copié",
+  "offline": "Prête à être utilisée hors ligne",
   "qr": "Afficher le code QR",
   "qrHint": "Il suffit de le scanner avec l’appareil photo pour jouer."
 },
@@ -626,6 +635,7 @@
   "no3d": "Il dado 3D non si è caricato. Tocca comunque per lanciare",
   "share": "Condividi",
   "copied": "Link copiato",
+  "offline": "Pronta per l’uso offline",
   "qr": "Mostra il codice QR",
   "qrHint": "Basta inquadrarlo con la fotocamera per giocare."
 },
@@ -689,6 +699,7 @@
   "no3d": "Der 3D-Würfel wurde nicht geladen. Tippe trotzdem, um zu würfeln",
   "share": "Teilen",
   "copied": "Link kopiert",
+  "offline": "Offline einsatzbereit",
   "qr": "QR-Code zeigen",
   "qrHint": "Einfach mit der Kamera scannen und losspielen."
 }

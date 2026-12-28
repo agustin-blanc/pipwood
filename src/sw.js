@@ -1,28 +1,24 @@
-// Guarda todo para jugar sin internet. VERSION y FILES los completa build.mjs
-const VERSION = '{{v}}', FILES = {{files}};
+// Guarda la app entera al instalarse y responde siempre con lo guardado; la red queda para lo que falte.
+// Para usarlo en otro juego alcanza con cambiar CACHE y FILES: acá los completa build.mjs
+const CACHE = '{{cache}}', FILES = {{files}};
+// Todo o nada: si falla un archivo, no se instala. Sin skipWaiting: la versión nueva espera a que se cierre la app
 self.addEventListener('install', e => e.waitUntil((async () => {
-  const cache = await caches.open(VERSION);
+  const cache = await caches.open(CACHE);
   await cache.addAll(FILES.map(f => new Request(f, { cache: 'reload' })));
-  await self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
-  await self.clients.claim();
+  for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
 })()));
 self.addEventListener('fetch', e => {
-  const { request } = e, url = new URL(request.url);
-  if (request.method !== 'GET') return;
-  if (request.mode === 'navigate' && url.origin === location.origin) {
-    // la página: primero la red, por si hay versión nueva; si tarda o no hay, la guardada
-    e.respondWith((async () => {
-      const saved = await caches.match(url.pathname) || await caches.match('/');
-      const net = fetch(request);
-      if (!saved) return net;
-      const wait = new Promise(r => setTimeout(r, 2500, null));
-      return await Promise.race([net.catch(() => null), wait]) || saved;
-    })());
-    return;
-  }
-  if (url.origin === location.origin)
-    e.respondWith(caches.match(request).then(hit => hit || fetch(request)));
+  const { request } = e, { origin, pathname } = new URL(request.url);
+  if (request.method !== 'GET' || origin !== location.origin) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE), hit = await cache.match(pathname, { ignoreSearch: true });
+    if (hit) return hit;
+    try { return await fetch(request); } catch (err) {
+      const home = request.mode === 'navigate' && await cache.match('/');   // dirección desconocida y sin red: la portada
+      if (home) return home;
+      throw err;
+    }
+  })());
 });

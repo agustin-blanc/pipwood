@@ -17,7 +17,9 @@
 
 No dependencies. One WebGL fragment shader draws the table, the dice and the cup. Each number is drawn with `crypto.getRandomValues` before the roll starts, and the animation is planned to land on it. The knocks are synthesized on the device, with no audio files.
 
-Settings and history stay in the browser. There are no accounts, cookies or analytics. Nothing is loaded from other sites.
+The first visit stores every file on the device. From then on the app opens from that copy, with or without a connection. A new version downloads in the background and applies the next time the app is opened. On iPhone and iPad the installed app keeps its own copy, apart from Safari, so it needs one online launch from its icon.
+
+The table, settings and history stay in the browser. There are no accounts, cookies or analytics. Nothing is loaded from other sites.
 
 ## Run it
 
@@ -34,7 +36,8 @@ This writes the site to `dist/`. Serve that folder with any static server.
 | `src/app.js` | Shader, movement, sound and gestures |
 | `src/i18n.json`, `src/flags.json` | Every text and flag, by language |
 | `src/index.html`, `src/style.css` | Page and styles |
-| `src/sw.js` | Offline support |
+| `src/sw.js` | Offline support. To reuse it elsewhere, set the cache name and the file list |
+| `src/start.js` | Opens the right language |
 | `build.mjs` | Builds one page per language |
 
 To add a language, copy a block in `src/i18n.json`, translate it and draw its flag in `src/flags.json`.
