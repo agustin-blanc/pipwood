@@ -938,13 +938,13 @@ function remove() {
 }
 function size() {
   W = cv.clientWidth; Hh = cv.clientHeight;
-  document.documentElement.style.setProperty('--gap', Math.max(0, Hh - innerHeight) + 'px');   // lo que iOS deja afuera del alto
+  if (Hh) document.documentElement.style.setProperty('--h', Hh + 'px');
   const e = getComputedStyle($('edge'));
   edge = { t: parseFloat(e.paddingTop) || 0, r: parseFloat(e.paddingRight) || 0, b: parseFloat(e.paddingBottom) || 0, l: parseFloat(e.paddingLeft) || 0 };
   if (!W || !Hh) return;
   area = { l: 6 + edge.l, r: W - (Hh <= 520 ? 136 : 72) - edge.r, t: 8 + edge.t, b: Hh - out.offsetHeight - edge.b };
   area.cx = (area.l + area.r) / 2; area.cy = (area.t + area.b) / 2;
-  $('ctl').style.top = (Hh <= 520 ? area.cy : Math.max(area.cy, 226 + edge.t)) + 'px';
+  $('ctl').style.top = (Hh <= 520 ? area.cy : Math.max(area.cy, 275 + edge.t)) + 'px';
   settle(); tween = null;
   view = frame(dice.length);
   const to = !busy() && !cup.down && tidy(view, dice);
@@ -1063,7 +1063,7 @@ try {
   less.addEventListener('click', remove);
   if (store('guia') !== '1') welcome('main');
 } catch (e) {
-  document.body.classList.remove('tour'); tour = null; $('coach').hidden = $('finger').hidden = $('info').hidden = true;
+  document.body.classList.remove('tour'); tour = null; $('coach').hidden = $('finger').hidden = true;
   // Sin 3D disponible, igual se puede tirar un dado
   console.error(e);
   $('ctl').hidden = $('top').hidden = true;

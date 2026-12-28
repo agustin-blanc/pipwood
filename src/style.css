@@ -40,9 +40,10 @@ canvas:focus-visible{outline:4px solid var(--burn);outline-offset:-8px}
 #snd .off,#snd.off .on{display:none}
 #snd.off .off{display:inline}
 @media (max-height:520px){#top{right:calc(82px + var(--sr))}}
-dialog{position:fixed;inset:auto 0 calc(-1*var(--gap,0px)) 0;width:100%;max-width:520px;max-height:82%;margin:0 auto;border:0;padding:16px 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--burn);color:#f6e6cb;overflow-y:auto;overscroll-behavior:contain}
+/* --h es el alto de la mesa: iOS cambia por su cuenta el de la ventana, y con él el panel quedaba cortado abajo */
+dialog{position:fixed;inset:auto 0 calc(100% - var(--h,100%)) 0;width:100%;max-width:520px;max-height:calc(var(--h,100%) - var(--st) - 48px);margin:0 auto;border:0;padding:16px 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--burn);color:#f6e6cb;overflow-y:auto;overscroll-behavior:contain}
 dialog[open]{animation:rise .22s ease-out}
-dialog::backdrop{bottom:calc(-1*var(--gap,0px));background:rgba(20,8,2,.45)}
+dialog::backdrop{bottom:calc(100% - var(--h,100%));background:rgba(20,8,2,.45)}
 @keyframes rise{from{transform:translateY(100%)}}
 dialog header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 dialog h1,dialog h2{flex:1;margin:0;font-weight:400;font-size:22px;line-height:1.1}
@@ -60,10 +61,6 @@ dialog .shut{width:44px;height:44px;background:none;color:inherit;display:grid;p
 #log .row{flex:1;display:flex;gap:5px}
 #log .row svg{width:28px;height:28px;flex:none}
 #log li b{font-weight:400;font-size:24px;line-height:1}
-#info[hidden]{display:none!important}
-#info{position:absolute;left:calc(6px + var(--sl));top:calc(6px + var(--st));width:48px;height:48px;border:0;background:none;color:var(--burn);opacity:.62;padding:0;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
-#info svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#info:focus-visible{outline:3px solid var(--burn);border-radius:50%;opacity:1}
 #about dl{margin:0;font:500 16px/1.35 system-ui,sans-serif}
 #about dl div{display:flex;gap:12px;padding:10px 0;border-top:1px solid #5a3018}
 #about dt{flex:0 0 46%;font-weight:650}
@@ -72,8 +69,8 @@ dialog .shut{width:44px;height:44px;background:none;color:inherit;display:grid;p
 #about footer{display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 15px/1.3 system-ui,sans-serif;color:#dcbf98}
 #about footer a{display:inline-flex;align-items:center;min-height:44px;color:#f6e6cb;font-weight:650}
 /* Bienvenida: un cartel y un dedo que muestra el gesto; mientras dura, no hay botones a la vista */
-#ctl,#top,#info{transition:opacity .25s}
-.tour #ctl,.tour #top,.tour #info{opacity:0;visibility:hidden}
+#ctl,#top{transition:opacity .25s}
+.tour #ctl,.tour #top{opacity:0;visibility:hidden}
 #coach{position:absolute;left:50%;top:calc(14px + var(--st));transform:translateX(-50%);width:max-content;max-width:min(330px,calc(100% - 24px));padding:14px 18px 6px;border-radius:18px;background:var(--burn);color:#f6e6cb;text-align:center;font:600 18px/1.3 system-ui,sans-serif;pointer-events:none}
 #coach[hidden],#finger[hidden]{display:none}
 #coach p{margin:0 0 2px}
