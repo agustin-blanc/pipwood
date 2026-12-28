@@ -1099,8 +1099,23 @@ $('code').addEventListener('click', () => panel($('qr')));
 $('langs').addEventListener('toggle', () => { if ($('langs').open) $('langs').scrollIntoView({ block: 'end', behavior: still.matches ? 'auto' : 'smooth' }); });
 for (const a of $('langs').querySelectorAll('a')) a.addEventListener('click', () => store('idioma', a.dataset.code));
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
-  navigator.serviceWorker.ready.then(() => { stocked = true; announce(); });   // solo llega si se guardaron todos los archivos
+  const sw = navigator.serviceWorker;
+  sw.ready.then(() => { stocked = true; announce(); });   // solo llega si se guardaron todos los archivos
+  // Versión nueva: entra al abrir o al volver a la app, recargando la misma mesa. Si ya se tocó algo, queda para la próxima
+  let touched = false;
+  for (const n of ['pointerdown', 'keydown']) addEventListener(n, () => { touched = true; }, true);
+  const calm = () => !touched && !tour && !busy() && !document.querySelector('dialog[open]');
+  sw.register('/sw.js').then(reg => {
+    const enter = () => { if (reg.waiting && sw.controller && calm()) reg.waiting.postMessage('entrar'); };
+    const watch = w => { if (w) w.addEventListener('statechange', enter); };
+    // O entra la que ya está bajada o busca otra, nunca las dos: una búsqueda cortada al cerrarse la página puede trabar las siguientes en Safari
+    const look = () => { if (reg.waiting) enter(); else reg.update().catch(() => {}); };
+    watch(reg.installing);
+    reg.addEventListener('updatefound', () => watch(reg.installing));
+    look();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { touched = false; look(); } });
+  }).catch(() => {});
+  sw.addEventListener('controllerchange', () => { if (calm()) location.reload(); });
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // pide que no se borre lo guardado; si no lo conceden, sigue igual
 }

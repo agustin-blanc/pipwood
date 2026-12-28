@@ -17,7 +17,7 @@
 
 No dependencies. One WebGL fragment shader draws the table, the dice and the cup. Each number is drawn with `crypto.getRandomValues` before the roll starts, and the animation is planned to land on it. The knocks are synthesized on the device, with no audio files.
 
-The first visit stores every file on the device. From then on the app opens from that copy, with or without a connection. A new version downloads in the background and applies the next time the app is opened. On iPhone and iPad the installed app keeps its own copy, apart from Safari, so it needs one online launch from its icon.
+The first visit stores every file on the device. From then on the app opens from that copy, with or without a connection. Each time it is opened it looks for a new version in the background. The new version applies on the spot if nothing has been touched yet, or else the next time. On iPhone and iPad the installed app keeps its own copy, apart from Safari, so it needs one online launch from its icon.
 
 The table, settings and history stay in the browser. There are no accounts, cookies or analytics. Nothing is loaded from other sites.
 
