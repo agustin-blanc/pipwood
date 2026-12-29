@@ -102,43 +102,47 @@
   "games": {
     "libre": { "name": "Puntaje libre" },
     "generala": { "name": "Generala", "rules": [
-      "Tres tiros por turno. Entre tiro y tiro, congelá los dados que quieras guardar.",
-      "Cada turno se anota en una categoría libre. Si no salió nada, se tacha una.",
+      "Tres tiros por turno, o menos si ya te sirve. Entre tiro y tiro, congelá los dados que quieras guardar.",
+      "Cada turno se anota en una categoría libre. En vez de anotar, podés tachar la que quieras, aunque los dados te sirvan para otra.",
       "Del 1 al 6 se suma ese número. Escalera 20, full 30, póker 40, generala 50 y doble generala 100.",
+      "La escalera puede ser 1-2-3-4-5, 2-3-4-5-6 o 3-4-5-6-1. La doble vale solo si ya anotaste una generala.",
       "Escalera, full o póker en el primer tiro suman 5 más. Generala en el primer tiro gana la partida.",
       "Si no, gana el que más suma con todo anotado."
     ] },
     "diezmil": { "name": "10 mil", "rules": [
       "Tirá y congelá al menos un dado que dé puntos. Después seguí con el resto o plantate y anotá. Si los seis dieron puntos, soltalos y seguí.",
-      "Si un tiro no da puntos, perdés lo del turno.",
+      "Si un tiro no da puntos, perdés lo del turno y pasás los dados.",
       "El 1 vale 100 y el 5 vale 50. Trío de 1, {1000}. Otro trío, su número por 100. Cada dado igual de más lo duplica. Escalera del 1 al 6, {1500}.",
+      "Los tríos y la escalera tienen que salir en un mismo tiro: no se arman con dados que ya estaban congelados.",
       "Para empezar a anotar hay que juntar 500 en un turno.",
       "Gana el primero que llega a {10000} o se pasa."
     ] },
     "mentiroso": { "name": "Mentiroso", "rules": [
-      "Tirá tapado, espiá y pasá el celu anunciando una jugada, cierta o no, más alta que la anterior.",
-      "De menor a mayor: par, doble par, trío, full, póker y cinco iguales.",
-      "El que recibe cree o destapa. Si destapa y era mentira, pierde una vida el que mintió. Si era verdad, el que dudó.",
-      "Si cree, destapa sin mostrar, congela los que guarda, vuelve a tirar tapado y anuncia algo mayor.",
+      "Tirá tapado, espiá y pasá el celu anunciando una jugada con su número, como “póker de 4”. Puede ser cierta o no, pero más alta que la anterior.",
+      "De menor a mayor: par, doble par, pierna, full, póker y cinco iguales. A igual jugada, gana el número más alto; en el full manda la pierna. El 1 es el más bajo.",
+      "El que recibe cree o destapa. Si destapa y no hay al menos lo anunciado, pierde una vida el que mintió. Si está, o hay algo mejor, la pierde el que dudó.",
+      "Si cree, puede pasar los dados como están, o destapar sin mostrar, congelar los que guarda y volver a tirar tapado. Siempre anuncia algo mayor.",
+      "El que pierde la vida empieza la ronda siguiente, con los cinco dados sueltos.",
       "Cada uno arranca con 3 vidas, o con las que elijan. Gana el último que queda."
     ] },
     "chancho": { "name": "Chancho", "rules": [
       "Tirá las veces que quieras y andá sumando.",
       "Si te plantás, anotás la suma del turno.",
-      "Si sale un 1, perdés lo del turno.",
+      "Si sale un 1, perdés lo del turno y pasás el dado. Lo que ya anotaste no se pierde.",
       "Gana el primero que llega a 100."
     ] },
     "barco": { "name": "Barco, capitán y tripulación", "rules": [
       "Tres tiros por turno.",
-      "Hay que sacar un 6 (barco), un 5 (capitán) y un 4 (tripulación), en ese orden. Congelalos a medida que salen.",
-      "Con los tres, los otros dos dados son tu puntaje. Si te quedan tiros, podés volver a tirarlos.",
+      "Hay que sacar un 6 (barco), un 5 (capitán) y un 4 (tripulación), en ese orden o juntos. Congelalos a medida que salen.",
+      "Con los tres, los otros dos dados son tu puntaje. Si te quedan tiros, podés volver a tirar los dos: vale el último, aunque sea peor.",
       "Si falta alguno, el turno vale 0.",
-      "Gana el que más suma."
+      "Se juegan 5 rondas y gana el que más suma."
     ] },
     "alto": { "name": "El más alto gana", "rules": [
       "Cada uno tira una vez.",
-      "Gana la ronda el que saca la suma más alta.",
-      "Si empatan, desempatan con otro tiro."
+      "El que saca la suma más alta gana la ronda y anota 1 punto.",
+      "Si empatan, desempatan con otro tiro.",
+      "Gana el primero que llega a 5."
     ] }
   }
 },
@@ -245,43 +249,47 @@
   "games": {
     "libre": { "name": "Puntuación libre" },
     "generala": { "name": "Generala", "rules": [
-      "Tres tiradas por turno. Entre tirada y tirada, congela los dados que quieras guardar.",
-      "Cada turno se anota en una categoría libre. Si no ha salido nada, se tacha una.",
+      "Tres tiradas por turno, o menos si ya te sirve. Entre tirada y tirada, congela los dados que quieras guardar.",
+      "Cada turno se anota en una categoría libre. En vez de anotar, puedes tachar la que quieras, aunque los dados te sirvan para otra.",
       "Del 1 al 6 se suma ese número. Escalera 20, full 30, póker 40, generala 50 y doble generala 100.",
+      "La escalera puede ser 1-2-3-4-5, 2-3-4-5-6 o 3-4-5-6-1. La doble vale solo si ya has anotado una generala.",
       "Escalera, full o póker en la primera tirada suman 5 más. Generala en la primera tirada gana la partida.",
       "Si no, gana quien más suma con todo anotado."
     ] },
     "diezmil": { "name": "10 mil", "rules": [
       "Tira y congela al menos un dado que dé puntos. Después sigue con el resto o plántate y anota. Si los seis han dado puntos, suéltalos y sigue.",
-      "Si una tirada no da puntos, pierdes lo del turno.",
+      "Si una tirada no da puntos, pierdes lo del turno y pasas los dados.",
       "El 1 vale 100 y el 5 vale 50. Trío de 1, {1000}. Otro trío, su número por 100. Cada dado igual de más lo duplica. Escalera del 1 al 6, {1500}.",
+      "Los tríos y la escalera tienen que salir en una misma tirada: no se forman con dados que ya estaban congelados.",
       "Para empezar a anotar hay que reunir 500 en un turno.",
       "Gana el primero que llega a {10000} o se pasa."
     ] },
     "mentiroso": { "name": "Mentiroso", "rules": [
-      "Tira tapado, espía y pasa el móvil anunciando una jugada, cierta o no, más alta que la anterior.",
-      "De menor a mayor: pareja, doble pareja, trío, full, póker y cinco iguales.",
-      "Quien recibe cree o destapa. Si destapa y era mentira, pierde una vida quien mintió. Si era verdad, quien dudó.",
-      "Si cree, destapa sin mostrar, congela los que guarda, vuelve a tirar tapado y anuncia algo mayor.",
+      "Tira tapado, espía y pasa el móvil anunciando una jugada con su número, como “póker de 4”. Puede ser cierta o no, pero más alta que la anterior.",
+      "De menor a mayor: pareja, doble pareja, trío, full, póker y cinco iguales. A igual jugada, gana el número más alto; en el full manda el trío. El 1 es el más bajo.",
+      "Quien recibe cree o destapa. Si destapa y no hay al menos lo anunciado, pierde una vida quien mintió. Si está, o hay algo mejor, la pierde quien dudó.",
+      "Si cree, puede pasar los dados como están, o destapar sin mostrar, congelar los que guarda y volver a tirar tapado. Siempre anuncia algo mayor.",
+      "Quien pierde la vida empieza la ronda siguiente, con los cinco dados sueltos.",
       "Cada uno empieza con 3 vidas, o con las que elijáis. Gana el último que queda."
     ] },
     "chancho": { "name": "Cerdo", "rules": [
       "Tira las veces que quieras y ve sumando.",
       "Si te plantas, anotas la suma del turno.",
-      "Si sale un 1, pierdes lo del turno.",
+      "Si sale un 1, pierdes lo del turno y pasas el dado. Lo que ya has anotado no se pierde.",
       "Gana el primero que llega a 100."
     ] },
     "barco": { "name": "Barco, capitán y tripulación", "rules": [
       "Tres tiradas por turno.",
-      "Hay que sacar un 6 (barco), un 5 (capitán) y un 4 (tripulación), en ese orden. Congélalos a medida que salen.",
-      "Con los tres, los otros dos dados son tu puntuación. Si te quedan tiradas, puedes volver a tirarlos.",
+      "Hay que sacar un 6 (barco), un 5 (capitán) y un 4 (tripulación), en ese orden o juntos. Congélalos a medida que salen.",
+      "Con los tres, los otros dos dados son tu puntuación. Si te quedan tiradas, puedes volver a tirar los dos: vale la última, aunque sea peor.",
       "Si falta alguno, el turno vale 0.",
-      "Gana quien más suma."
+      "Se juegan 5 rondas y gana quien más suma."
     ] },
     "alto": { "name": "El más alto gana", "rules": [
       "Cada uno tira una vez.",
-      "Gana la ronda quien saca la suma más alta.",
-      "Si empatáis, desempatad con otra tirada."
+      "Quien saca la suma más alta gana la ronda y anota 1 punto.",
+      "Si empatáis, desempatad con otra tirada.",
+      "Gana el primero que llega a 5."
     ] }
   }
 },
@@ -388,43 +396,47 @@
   "games": {
     "libre": { "name": "Puntuació lliure" },
     "generala": { "name": "Generala", "rules": [
-      "Tres tirades per torn. Entre tirada i tirada, congela els daus que vulguis guardar.",
-      "Cada torn s’anota en una categoria lliure. Si no ha sortit res, se’n ratlla una.",
+      "Tres tirades per torn, o menys si ja et va bé. Entre tirada i tirada, congela els daus que vulguis guardar.",
+      "Cada torn s’anota en una categoria lliure. En lloc d’anotar, pots ratllar la que vulguis, encara que els daus et serveixin per a una altra.",
       "De l’1 al 6 se suma aquell número. Escala 20, full 30, pòquer 40, generala 50 i doble generala 100.",
+      "L’escala pot ser 1-2-3-4-5, 2-3-4-5-6 o 3-4-5-6-1. La doble només val si ja has anotat una generala.",
       "Escala, full o pòquer a la primera tirada sumen 5 més. Generala a la primera tirada guanya la partida.",
       "Si no, guanya qui més suma amb tot anotat."
     ] },
     "diezmil": { "name": "10 mil", "rules": [
       "Tira i congela almenys un dau que doni punts. Després segueix amb la resta o planta’t i anota. Si tots sis han donat punts, deixa’ls anar i segueix.",
-      "Si una tirada no dona punts, perds els del torn.",
+      "Si una tirada no dona punts, perds els del torn i passes els daus.",
       "L’1 val 100 i el 5 val 50. Trio d’1, {1000}. Un altre trio, el seu número per 100. Cada dau igual de més el duplica. Escala de l’1 al 6, {1500}.",
+      "Els trios i l’escala han de sortir en una mateixa tirada: no es formen amb daus que ja estaven congelats.",
       "Per començar a anotar cal reunir 500 en un torn.",
       "Guanya el primer que arriba a {10000} o els passa."
     ] },
     "mentiroso": { "name": "Mentider", "rules": [
-      "Tira tapat, espia i passa el mòbil anunciant una jugada, certa o no, més alta que l’anterior.",
-      "De menor a major: parella, doble parella, trio, full, pòquer i cinc d’iguals.",
-      "Qui el rep s’ho creu o destapa. Si destapa i era mentida, perd una vida qui ha mentit. Si era veritat, qui ha dubtat.",
-      "Si s’ho creu, destapa sense ensenyar-los, congela els que guarda, torna a tirar tapat i anuncia una cosa més alta.",
+      "Tira tapat, espia i passa el mòbil anunciant una jugada amb el seu número, com ara “pòquer de 4”. Pot ser certa o no, però més alta que l’anterior.",
+      "De menor a major: parella, doble parella, trio, full, pòquer i cinc d’iguals. A igual jugada, guanya el número més alt; en el full mana el trio. L’1 és el més baix.",
+      "Qui el rep s’ho creu o destapa. Si destapa i no hi ha almenys el que s’ha anunciat, perd una vida qui ha mentit. Si hi és, o hi ha una cosa millor, la perd qui ha dubtat.",
+      "Si s’ho creu, pot passar els daus com estan, o destapar sense ensenyar-los, congelar els que guarda i tornar a tirar tapat. Sempre anuncia una cosa més alta.",
+      "Qui perd la vida comença la ronda següent, amb els cinc daus deixats anar.",
       "Cadascú comença amb 3 vides, o amb les que trieu. Guanya l’últim que queda."
     ] },
     "chancho": { "name": "Porc", "rules": [
       "Tira les vegades que vulguis i ves sumant.",
       "Si et plantes, anotes la suma del torn.",
-      "Si surt un 1, perds els punts del torn.",
+      "Si surt un 1, perds els punts del torn i passes el dau. El que ja has anotat no es perd.",
       "Guanya el primer que arriba a 100."
     ] },
     "barco": { "name": "Vaixell, capità i tripulació", "rules": [
       "Tres tirades per torn.",
-      "Cal treure un 6 (vaixell), un 5 (capità) i un 4 (tripulació), en aquest ordre. Congela’ls a mesura que surten.",
-      "Amb tots tres, els altres dos daus són la teva puntuació. Si et queden tirades, els pots tornar a tirar.",
+      "Cal treure un 6 (vaixell), un 5 (capità) i un 4 (tripulació), en aquest ordre o junts. Congela’ls a mesura que surten.",
+      "Amb tots tres, els altres dos daus són la teva puntuació. Si et queden tirades, pots tornar a tirar tots dos: val l’última, encara que sigui pitjor.",
       "Si en falta algun, el torn val 0.",
-      "Guanya qui més suma."
+      "Es juguen 5 rondes i guanya qui més suma."
     ] },
     "alto": { "name": "Guanya el més alt", "rules": [
       "Cadascú tira una vegada.",
-      "Guanya la ronda qui treu la suma més alta.",
-      "Si empateu, desempateu amb una altra tirada."
+      "Qui treu la suma més alta guanya la ronda i anota 1 punt.",
+      "Si empateu, desempateu amb una altra tirada.",
+      "Guanya el primer que arriba a 5."
     ] }
   }
 },
@@ -531,43 +543,47 @@
   "games": {
     "libre": { "name": "Puntuación libre" },
     "generala": { "name": "Generala", "rules": [
-      "Tres tiradas por quenda. Entre tirada e tirada, conxela os dados que queiras gardar.",
-      "Cada quenda anótase nunha categoría libre. Se non saíu nada, ríscase unha.",
+      "Tres tiradas por quenda, ou menos se xa che serve. Entre tirada e tirada, conxela os dados que queiras gardar.",
+      "Cada quenda anótase nunha categoría libre. En vez de anotar, podes riscar a que queiras, aínda que os dados che sirvan para outra.",
       "Do 1 ao 6 súmase ese número. Escaleira 20, full 30, póker 40, generala 50 e dobre generala 100.",
+      "A escaleira pode ser 1-2-3-4-5, 2-3-4-5-6 ou 3-4-5-6-1. A dobre vale só se xa anotaches unha generala.",
       "Escaleira, full ou póker na primeira tirada suman 5 máis. Generala na primeira tirada gaña a partida.",
       "Se non, gaña quen máis suma con todo anotado."
     ] },
     "diezmil": { "name": "10 mil", "rules": [
       "Tira e conxela polo menos un dado que dea puntos. Despois segue co resto ou plántate e anota. Se os seis deron puntos, sóltaos e segue.",
-      "Se unha tirada non dá puntos, perdes os da quenda.",
+      "Se unha tirada non dá puntos, perdes os da quenda e pasas os dados.",
       "O 1 vale 100 e o 5 vale 50. Trío de 1, {1000}. Outro trío, o seu número por 100. Cada dado igual de máis duplícao. Escaleira do 1 ao 6, {1500}.",
+      "Os tríos e a escaleira teñen que saír nunha mesma tirada: non se forman con dados que xa estaban conxelados.",
       "Para empezar a anotar hai que xuntar 500 nunha quenda.",
       "Gaña o primeiro que chega a {10000} ou se pasa."
     ] },
     "mentiroso": { "name": "Mentireiro", "rules": [
-      "Tira tapado, espía e pasa o móbil anunciando unha xogada, certa ou non, máis alta que a anterior.",
-      "De menor a maior: parella, dobre parella, trío, full, póker e cinco iguais.",
-      "Quen recibe cre ou destapa. Se destapa e era mentira, perde unha vida quen mentiu. Se era verdade, quen dubidou.",
-      "Se cre, destapa sen mostrar, conxela os que garda, volve tirar tapado e anuncia algo maior.",
+      "Tira tapado, espía e pasa o móbil anunciando unha xogada co seu número, como “póker de 4”. Pode ser certa ou non, pero máis alta que a anterior.",
+      "De menor a maior: parella, dobre parella, trío, full, póker e cinco iguais. A igual xogada, gaña o número máis alto; no full manda o trío. O 1 é o máis baixo.",
+      "Quen recibe cre ou destapa. Se destapa e non hai polo menos o anunciado, perde unha vida quen mentiu. Se está, ou hai algo mellor, pérdea quen dubidou.",
+      "Se cre, pode pasar os dados como están, ou destapar sen mostrar, conxelar os que garda e volver tirar tapado. Sempre anuncia algo maior.",
+      "Quen perde a vida empeza a rolda seguinte, cos cinco dados soltos.",
       "Cada un empeza con 3 vidas, ou coas que escollades. Gaña o último que queda."
     ] },
     "chancho": { "name": "Porco", "rules": [
       "Tira as veces que queiras e vai sumando.",
       "Se te plantas, anotas a suma da quenda.",
-      "Se sae un 1, perdes os puntos da quenda.",
+      "Se sae un 1, perdes os puntos da quenda e pasas o dado. O que xa anotaches non se perde.",
       "Gaña o primeiro que chega a 100."
     ] },
     "barco": { "name": "Barco, capitán e tripulación", "rules": [
       "Tres tiradas por quenda.",
-      "Hai que sacar un 6 (barco), un 5 (capitán) e un 4 (tripulación), nesa orde. Conxélaos a medida que saen.",
-      "Cos tres, os outros dous dados son a túa puntuación. Se che quedan tiradas, podes volver tiralos.",
+      "Hai que sacar un 6 (barco), un 5 (capitán) e un 4 (tripulación), nesa orde ou xuntos. Conxélaos a medida que saen.",
+      "Cos tres, os outros dous dados son a túa puntuación. Se che quedan tiradas, podes volver tirar os dous: vale a última, aínda que sexa peor.",
       "Se falta algún, a quenda vale 0.",
-      "Gaña quen máis suma."
+      "Xóganse 5 roldas e gaña quen máis suma."
     ] },
     "alto": { "name": "Gaña o máis alto", "rules": [
       "Cada un tira unha vez.",
-      "Gaña a rolda quen saca a suma máis alta.",
-      "Se empatades, desempatade con outra tirada."
+      "Quen saca a suma máis alta gaña a rolda e anota 1 punto.",
+      "Se empatades, desempatade con outra tirada.",
+      "Gaña o primeiro que chega a 5."
     ] }
   }
 },
@@ -674,43 +690,47 @@
   "games": {
     "libre": { "name": "Puntuazio librea" },
     "generala": { "name": "Generala", "rules": [
-      "Hiru jaurtiketa txandako. Jaurtiketen artean, izoztu gorde nahi dituzun dadoak.",
-      "Txanda bakoitza kategoria libre batean idazten da. Ezer atera ez bada, bat marratzen da.",
+      "Hiru jaurtiketa txandako, edo gutxiago nahikoa baduzu. Jaurtiketen artean, izoztu gorde nahi dituzun dadoak.",
+      "Txanda bakoitza kategoria libre batean idazten da. Idatzi beharrean, nahi duzuna marra dezakezu, dadoek beste baterako balio badute ere.",
       "1etik 6ra, zenbaki hori batzen da. Eskailera 20, full 30, pokerra 40, generala 50 eta generala bikoitza 100.",
+      "Eskailera 1-2-3-4-5, 2-3-4-5-6 edo 3-4-5-6-1 izan daiteke. Bikoitzak balio du bakarrik lehendik generala bat idatzita baduzu.",
       "Eskailerak, fullak edo pokerrak 5 gehiago balio dute lehen jaurtiketan. Generala lehen jaurtiketan ateraz gero, partida irabazten da.",
       "Bestela, dena idatzita gehien batzen duenak irabazten du."
     ] },
     "diezmil": { "name": "10 mila", "rules": [
       "Bota eta izoztu puntuak ematen dituen dado bat gutxienez. Gero, jarraitu besteekin edo gelditu eta idatzi. Seiek puntuak eman badituzte, askatu eta jarraitu.",
-      "Jaurtiketa batek punturik ematen ez badu, txandakoak galtzen dituzu.",
+      "Jaurtiketa batek punturik ematen ez badu, txandakoak galtzen dituzu eta dadoak pasatzen dituzu.",
       "1ekoak 100 balio du eta 5ekoak 50. 1eko hirukotea, {1000}. Beste hirukoteak, zenbakia bider 100. Dado berdin gehigarri bakoitzak bikoiztu egiten du. 1etik 6rako eskailera, {1500}.",
+      "Hirukoteak eta eskailera jaurtiketa berean atera behar dira: ezin dira osatu lehendik izoztuta zeuden dadoekin.",
       "Idazten hasteko, 500 puntu lortu behar dira txanda batean.",
       "{10000} puntura iristen edo gainditzen duen lehenak irabazten du."
     ] },
     "mentiroso": { "name": "Gezurtia", "rules": [
-      "Bota estalita, begiratu eta pasa mugikorra, aurrekoa baino jokaldi altuagoa iragarriz, egia izan ala ez.",
-      "Txikienetik handienera: bikotea, bikote bikoitza, hirukotea, full, pokerra eta bost berdin.",
-      "Jasotzen duenak sinetsi edo erakutsi egiten du. Erakutsi eta gezurra bazen, gezurra esan duenak bizitza bat galtzen du. Egia bazen, zalantza egin duenak.",
-      "Sinesten badu, dadoak begiratzen ditu besteei erakutsi gabe, gordetzekoak izozten ditu, berriro botatzen du estalita eta zerbait altuagoa iragartzen du.",
+      "Bota estalita, begiratu eta pasa mugikorra, jokaldi bat bere zenbakiarekin iragarriz, adibidez “4ko pokerra”. Egia izan daiteke ala ez, baina aurrekoa baino altuagoa.",
+      "Txikienetik handienera: bikotea, bikote bikoitza, hirukotea, full, pokerra eta bost berdin. Jokaldi berean, zenbaki altuenak irabazten du; fullean, hirukoteak agintzen du. 1ekoa da baxuena.",
+      "Jasotzen duenak sinetsi edo erakutsi egiten du. Erakutsi eta gutxienez iragarritakoa ez badago, gezurra esan duenak bizitza bat galtzen du. Hori edo zerbait hobea badago, zalantza egin duenak galtzen du.",
+      "Sinesten badu, dadoak dauden bezala pasa ditzake, edo besteei erakutsi gabe begiratu, gordetzekoak izoztu eta berriro estalita bota. Beti zerbait altuagoa iragartzen du.",
+      "Bizitza galtzen duenak hasten du hurrengo txanda, bost dadoak askatuta.",
       "Bakoitza 3 bizitzarekin hasten da, edo aukeratzen dituzuenekin. Geratzen den azkenak irabazten du."
     ] },
     "chancho": { "name": "Txerria", "rules": [
       "Bota nahi adina aldiz eta joan batzen.",
       "Gelditzen bazara, txandako batura idazten duzu.",
-      "1ekoa ateratzen bada, txandako puntuak galtzen dituzu.",
+      "1ekoa ateratzen bada, txandako puntuak galtzen dituzu eta dadoa pasatzen duzu. Lehendik idatzitakoa ez da galtzen.",
       "100era iristen den lehenak irabazten du."
     ] },
     "barco": { "name": "Itsasontzia, kapitaina eta tripulazioa", "rules": [
       "Hiru jaurtiketa txandako.",
-      "6 bat (itsasontzia), 5 bat (kapitaina) eta 4 bat (tripulazioa) atera behar dira, ordena horretan. Izoztu atera ahala.",
-      "Hirurak lortuta, beste bi dadoak dira zure puntuazioa. Jaurtiketak geratzen bazaizkizu, berriro bota ditzakezu.",
+      "6 bat (itsasontzia), 5 bat (kapitaina) eta 4 bat (tripulazioa) atera behar dira, ordena horretan edo batera. Izoztu atera ahala.",
+      "Hirurak lortuta, beste bi dadoak dira zure puntuazioa. Jaurtiketak geratzen bazaizkizu, biak berriro bota ditzakezu: azkenak balio du, okerragoa bada ere.",
       "Bat falta bada, txandak 0 balio du.",
-      "Gehien batzen duenak irabazten du."
+      "5 txanda jokatzen dira, eta gehien batzen duenak irabazten du."
     ] },
     "alto": { "name": "Altuenak irabazten du", "rules": [
       "Bakoitzak behin botatzen du.",
-      "Batura altuena lortzen duenak irabazten du txanda.",
-      "Berdinketa badago, bota berriro."
+      "Batura altuena lortzen duenak txanda irabazten du eta puntu 1 idazten du.",
+      "Berdinketa badago, bota berriro.",
+      "5era iristen den lehenak irabazten du."
     ] }
   }
 },
@@ -817,43 +837,47 @@
   "games": {
     "libre": { "name": "Free scoring" },
     "generala": { "name": "Generala", "rules": [
-      "Three rolls per turn. Between rolls, freeze the dice you want to keep.",
-      "Each turn scores in one open category. If nothing fits, cross one out.",
+      "Up to three rolls per turn. Between rolls, freeze the dice you want to keep.",
+      "Each turn scores in one open category. Instead of scoring, you can cross out any open one, even if your dice fit another.",
       "For 1 to 6, add up that number. Straight 20, full house 30, poker (four of a kind) 40, Generala 50 and double Generala 100.",
+      "A straight can be 1-2-3-4-5, 2-3-4-5-6 or 3-4-5-6-1. Double Generala only counts if you have already scored a Generala.",
       "A straight, full house or poker on the first roll scores 5 more. Generala on the first roll wins the game.",
       "Otherwise, the highest total wins once everything is filled in."
     ] },
     "diezmil": { "name": "Ten Thousand", "rules": [
       "Roll and freeze at least one scoring die. Then keep rolling the rest, or stop and score. If all six scored, release them and keep going.",
-      "If a roll scores nothing, you lose the points from that turn.",
+      "If a roll scores nothing, you lose the points from that turn and pass the dice.",
       "Each 1 is worth 100 and each 5 is worth 50. Three 1s, {1000}. Any other three of a kind, the number times 100. Each extra matching die doubles it. Straight from 1 to 6, {1500}.",
+      "Three of a kind and straights must come up in a single roll: dice you had already frozen don’t count toward them.",
       "To get on the board you need 500 in a single turn.",
       "The first to reach or pass {10000} wins."
     ] },
     "mentiroso": { "name": "Liar’s Dice", "rules": [
-      "Roll hidden, peek and pass the phone, calling a hand higher than the last one, true or not.",
-      "From low to high: pair, two pair, three of a kind, full house, four of a kind and five of a kind.",
-      "The next player believes it or uncovers the dice. If it was a lie, the liar loses a life. If it was true, the doubter does.",
-      "If they believe it, they uncover without showing, freeze the dice they keep, roll hidden again and call something higher.",
+      "Roll hidden, peek and pass the phone, calling a hand with its number, like “four 4s”. It can be true or not, but it must beat the last one.",
+      "From low to high: pair, two pair, three of a kind, full house, four of a kind and five of a kind. For the same hand, the higher number wins; in a full house, the three of a kind decides. 1 is the lowest.",
+      "The next player believes it or uncovers the dice. If they show less than what was called, the liar loses a life. If they match it or beat it, the doubter does.",
+      "If they believe it, they can pass the dice as they are, or uncover without showing, freeze the ones they keep and roll hidden again. Either way, they call something higher.",
+      "Whoever loses the life starts the next round, with all five dice released.",
       "Everyone starts with 3 lives, or as many as you choose. The last one left wins."
     ] },
     "chancho": { "name": "Pig", "rules": [
       "Roll as many times as you like, adding up as you go.",
       "If you stop, you score the total for the turn.",
-      "If you roll a 1, you lose the points from that turn.",
+      "If you roll a 1, you lose the points from that turn and pass the die. Points you already saved are safe.",
       "The first to reach 100 wins."
     ] },
     "barco": { "name": "Ship, Captain and Crew", "rules": [
-      "Three rolls per turn.",
-      "You need a 6 (ship), a 5 (captain) and a 4 (crew), in that order. Freeze them as they come up.",
-      "Once you have all three, the other two dice are your score. If you have rolls left, you can roll them again.",
+      "Up to three rolls per turn.",
+      "You need a 6 (ship), a 5 (captain) and a 4 (crew), in that order or all at once. Freeze them as they come up.",
+      "Once you have all three, the other two dice are your score. If you have rolls left, you can reroll both: the last roll counts, even if it’s worse.",
       "If any is missing, the turn scores 0.",
-      "The highest total wins."
+      "Play 5 rounds. The highest total wins."
     ] },
     "alto": { "name": "High Roll", "rules": [
       "Everyone rolls once.",
-      "The highest total wins the round.",
-      "If it’s a tie, roll again to break it."
+      "The highest total wins the round and scores 1 point.",
+      "If it’s a tie, roll again to break it.",
+      "The first to reach 5 wins."
     ] }
   }
 },
@@ -960,43 +984,47 @@
   "games": {
     "libre": { "name": "Pontuação livre" },
     "generala": { "name": "Generala", "rules": [
-      "Três lançamentos por vez. Entre lançamentos, congela os dados que queres guardar.",
-      "Em cada vez, anota-se numa categoria livre. Se não saiu nada, risca-se uma.",
+      "Três lançamentos por vez, ou menos se já te servir. Entre lançamentos, congela os dados que queres guardar.",
+      "Em cada vez, anota-se numa categoria livre. Em vez de anotar, podes riscar a que quiseres, mesmo que os dados sirvam para outra.",
       "Do 1 ao 6, soma-se esse número. Seguida 20, full 30, póquer 40, generala 50 e generala dupla 100.",
+      "A seguida pode ser 1-2-3-4-5, 2-3-4-5-6 ou 3-4-5-6-1. A dupla só vale se já tiveres anotado uma generala.",
       "Seguida, full ou póquer no primeiro lançamento valem mais 5. Generala no primeiro lançamento ganha o jogo.",
       "Se não, ganha quem somar mais com tudo anotado."
     ] },
     "diezmil": { "name": "10 mil", "rules": [
       "Lança e congela pelo menos um dado que dê pontos. Depois continua com os outros, ou para e anota. Se os seis deram pontos, solta-os e continua.",
-      "Se um lançamento não der pontos, perdes os dessa vez.",
+      "Se um lançamento não der pontos, perdes os dessa vez e passas os dados.",
       "O 1 vale 100 e o 5 vale 50. Trio de 1, {1000}. Outro trio, o número vezes 100. Cada dado igual a mais duplica o valor. Seguida do 1 ao 6, {1500}.",
+      "Os trios e a seguida têm de sair num único lançamento: não se formam com dados que já estavam congelados.",
       "Para começar a anotar é preciso juntar 500 numa só vez.",
       "Ganha o primeiro a chegar a {10000} ou a passar."
     ] },
     "mentiroso": { "name": "Mentiroso", "rules": [
-      "Lança tapado, espreita e passa o telemóvel, anunciando uma jogada, verdadeira ou não, mais alta do que a anterior.",
-      "Da menor para a maior: par, dois pares, trio, full, póquer e cinco iguais.",
-      "Quem recebe acredita ou destapa. Se destapar e for mentira, perde uma vida quem mentiu. Se for verdade, quem duvidou.",
-      "Se acreditar, destapa sem mostrar, congela os que guarda, volta a lançar tapado e anuncia algo mais alto.",
+      "Lança tapado, espreita e passa o telemóvel, anunciando uma jogada com o seu número, como “póquer de 4”. Pode ser verdadeira ou não, mas mais alta do que a anterior.",
+      "Da menor para a maior: par, dois pares, trio, full, póquer e cinco iguais. Em jogadas iguais, ganha o número mais alto; no full, manda o trio. O 1 é o mais baixo.",
+      "Quem recebe acredita ou destapa. Se destapar e não houver pelo menos o que foi anunciado, perde uma vida quem mentiu. Se houver, ou for ainda melhor, perde-a quem duvidou.",
+      "Se acreditar, pode passar os dados como estão, ou destapar sem mostrar, congelar os que guarda e voltar a lançar tapado. Anuncia sempre algo mais alto.",
+      "Quem perde a vida começa a ronda seguinte, com os cinco dados soltos.",
       "Cada um começa com 3 vidas, ou com as que escolherem. Ganha o último que restar."
     ] },
     "chancho": { "name": "Porco", "rules": [
       "Lança as vezes que quiseres e vai somando.",
       "Se parares, anotas a soma dessa vez.",
-      "Se sair um 1, perdes os pontos dessa vez.",
+      "Se sair um 1, perdes os pontos dessa vez e passas o dado. O que já anotaste não se perde.",
       "Ganha o primeiro a chegar a 100."
     ] },
     "barco": { "name": "Barco, capitão e tripulação", "rules": [
       "Três lançamentos por vez.",
-      "É preciso tirar um 6 (barco), um 5 (capitão) e um 4 (tripulação), por esta ordem. Congela-os à medida que saem.",
-      "Com os três, os outros dois dados são a tua pontuação. Se ainda tiveres lançamentos, podes voltar a lançá-los.",
+      "É preciso tirar um 6 (barco), um 5 (capitão) e um 4 (tripulação), por esta ordem ou juntos. Congela-os à medida que saem.",
+      "Com os três, os outros dois dados são a tua pontuação. Se ainda tiveres lançamentos, podes voltar a lançar os dois: vale o último, mesmo que seja pior.",
       "Se faltar algum, essa vez vale 0.",
-      "Ganha quem somar mais."
+      "Jogam-se 5 rondas e ganha quem somar mais."
     ] },
     "alto": { "name": "Ganha o mais alto", "rules": [
       "Cada um lança uma vez.",
-      "Ganha a ronda quem tiver a soma mais alta.",
-      "Em caso de empate, lancem outra vez."
+      "Quem tiver a soma mais alta ganha a ronda e anota 1 ponto.",
+      "Em caso de empate, lancem outra vez.",
+      "Ganha o primeiro a chegar a 5."
     ] }
   }
 },
@@ -1103,43 +1131,47 @@
   "games": {
     "libre": { "name": "Pontuação livre" },
     "generala": { "name": "General", "rules": [
-      "Três lançamentos por vez. Entre um e outro, congele os dados que quiser guardar.",
-      "A cada vez, anote em uma categoria livre. Se não saiu nada, risque uma.",
+      "Três lançamentos por vez, ou menos se já servir. Entre um e outro, congele os dados que quiser guardar.",
+      "A cada vez, anote em uma categoria livre. Em vez de anotar, você pode riscar a que quiser, mesmo que os dados sirvam para outra.",
       "Do 1 ao 6, soma-se esse número. Seguida 20, full 30, pôquer 40, general 50 e general duplo 100.",
+      "A seguida pode ser 1-2-3-4-5, 2-3-4-5-6 ou 3-4-5-6-1. O general duplo só vale se você já anotou um general.",
       "Seguida, full ou pôquer no primeiro lançamento valem 5 a mais. General no primeiro lançamento ganha a partida.",
       "Se não, ganha quem somar mais com tudo anotado."
     ] },
     "diezmil": { "name": "10 mil", "rules": [
       "Lance e congele pelo menos um dado que dê pontos. Depois continue com os outros, ou pare e anote. Se os seis deram pontos, solte todos e continue.",
-      "Se um lançamento não der pontos, você perde os da vez.",
+      "Se um lançamento não der pontos, você perde os da vez e passa os dados.",
       "O 1 vale 100 e o 5 vale 50. Trinca de 1, {1000}. Outra trinca, o número vezes 100. Cada dado igual a mais dobra o valor. Seguida do 1 ao 6, {1500}.",
+      "As trincas e a seguida precisam sair em um único lançamento: não se formam com dados que já estavam congelados.",
       "Para começar a anotar é preciso juntar 500 em uma só vez.",
       "Ganha o primeiro que chegar a {10000} ou passar."
     ] },
     "mentiroso": { "name": "Mentiroso", "rules": [
-      "Lance escondido, espie e passe o celular anunciando uma jogada, verdadeira ou não, mais alta que a anterior.",
-      "Da menor para a maior: par, dois pares, trinca, full, pôquer e cinco iguais.",
-      "Quem recebe acredita ou destapa. Se destapar e for mentira, perde uma vida quem mentiu. Se for verdade, quem duvidou.",
-      "Se acreditar, destapa sem mostrar, congela os que guarda, lança escondido de novo e anuncia algo mais alto.",
+      "Lance escondido, espie e passe o celular anunciando uma jogada com seu número, como “pôquer de 4”. Pode ser verdadeira ou não, mas mais alta que a anterior.",
+      "Da menor para a maior: par, dois pares, trinca, full, pôquer e cinco iguais. Em jogadas iguais, ganha o número mais alto; no full, vale a trinca. O 1 é o mais baixo.",
+      "Quem recebe acredita ou destapa. Se destapar e não houver pelo menos o que foi anunciado, perde uma vida quem mentiu. Se houver, ou for ainda melhor, perde quem duvidou.",
+      "Se acreditar, pode passar os dados como estão, ou destapar sem mostrar, congelar os que guarda e lançar escondido de novo. Sempre anuncia algo mais alto.",
+      "Quem perde a vida começa a rodada seguinte, com os cinco dados soltos.",
       "Cada um começa com 3 vidas, ou com quantas vocês escolherem. Ganha o último que restar."
     ] },
     "chancho": { "name": "Porco", "rules": [
       "Lance quantas vezes quiser e vá somando.",
       "Se parar, você anota a soma da vez.",
-      "Se sair um 1, você perde os pontos da vez.",
+      "Se sair um 1, você perde os pontos da vez e passa o dado. O que já foi anotado não se perde.",
       "Ganha o primeiro que chegar a 100."
     ] },
     "barco": { "name": "Barco, capitão e tripulação", "rules": [
       "Três lançamentos por vez.",
-      "É preciso tirar um 6 (barco), um 5 (capitão) e um 4 (tripulação), nessa ordem. Congele conforme forem saindo.",
-      "Com os três, os outros dois dados são a sua pontuação. Se ainda tiver lançamentos, pode lançar esses dois de novo.",
+      "É preciso tirar um 6 (barco), um 5 (capitão) e um 4 (tripulação), nessa ordem ou juntos. Congele conforme forem saindo.",
+      "Com os três, os outros dois dados são a sua pontuação. Se ainda tiver lançamentos, pode lançar os dois de novo: vale o último, mesmo que seja pior.",
       "Se faltar algum, a vez vale 0.",
-      "Ganha quem somar mais."
+      "São 5 rodadas e ganha quem somar mais."
     ] },
     "alto": { "name": "Ganha o mais alto", "rules": [
       "Cada um lança uma vez.",
-      "Ganha a rodada quem tirar a soma mais alta.",
-      "Se der empate, lancem de novo."
+      "Quem tirar a soma mais alta ganha a rodada e anota 1 ponto.",
+      "Se der empate, lancem de novo.",
+      "Ganha o primeiro que chegar a 5."
     ] }
   }
 },
@@ -1246,43 +1278,47 @@
   "games": {
     "libre": { "name": "Score libre" },
     "generala": { "name": "Generala", "rules": [
-      "Trois lancers par tour. Entre deux lancers, bloquez les dés que vous voulez garder.",
-      "Chaque tour se note dans une catégorie libre. Si rien n’est sorti, on en barre une.",
+      "Trois lancers par tour, ou moins si cela vous suffit. Entre deux lancers, bloquez les dés que vous voulez garder.",
+      "Chaque tour se note dans une catégorie libre. Au lieu de noter, vous pouvez barrer celle que vous voulez, même si vos dés conviennent à une autre.",
       "De 1 à 6, on additionne ce chiffre. Suite 20, full 30, carré 40, generala 50 et double generala 100.",
+      "La suite peut être 1-2-3-4-5, 2-3-4-5-6 ou 3-4-5-6-1. La double ne compte que si vous avez déjà noté une generala.",
       "Suite, full ou carré au premier lancer valent 5 de plus. Une generala au premier lancer gagne la partie.",
       "Sinon, le plus grand total gagne une fois tout rempli."
     ] },
     "diezmil": { "name": "10 000", "rules": [
       "Lancez et bloquez au moins un dé qui rapporte. Continuez ensuite avec les autres, ou arrêtez-vous et notez. Si les six ont rapporté, libérez-les et continuez.",
-      "Si un lancer ne rapporte rien, vous perdez les points du tour.",
+      "Si un lancer ne rapporte rien, vous perdez les points du tour et passez les dés.",
       "Le 1 vaut 100 et le 5 vaut 50. Brelan de 1, {1000}. Autre brelan, son chiffre fois 100. Chaque dé identique en plus double la valeur. Suite de 1 à 6, {1500}.",
+      "Les brelans et la suite doivent sortir en un seul lancer : ils ne se forment pas avec des dés déjà bloqués.",
       "Pour commencer à noter, il faut réunir 500 en un seul tour.",
       "Le premier qui atteint ou dépasse {10000} gagne."
     ] },
     "mentiroso": { "name": "Menteur", "rules": [
-      "Lancez caché, regardez et passez le téléphone en annonçant une main, vraie ou fausse, plus haute que la précédente.",
-      "De la plus basse à la plus haute : paire, double paire, brelan, full, carré et cinq identiques.",
-      "Le suivant croit ou découvre. S’il découvre et que c’était faux, le menteur perd une vie. Si c’était vrai, c’est lui qui la perd.",
-      "S’il croit, il découvre sans montrer, bloque les dés qu’il garde, relance caché et annonce plus haut.",
+      "Lancez caché, regardez et passez le téléphone en annonçant une main avec son chiffre, comme « carré de 4 ». Elle peut être vraie ou fausse, mais plus haute que la précédente.",
+      "De la plus basse à la plus haute : paire, double paire, brelan, full, carré et cinq identiques. À main égale, le chiffre le plus haut gagne ; dans un full, c’est le brelan qui compte. Le 1 est le plus bas.",
+      "Le suivant croit ou découvre. S’il découvre et qu’il n’y a pas au moins ce qui était annoncé, le menteur perd une vie. Si c’est bien là, ou s’il y a mieux, c’est lui qui la perd.",
+      "S’il croit, il peut passer les dés tels quels, ou découvrir sans montrer, bloquer ceux qu’il garde et relancer caché. Il annonce toujours plus haut.",
+      "Celui qui perd la vie commence la manche suivante, avec les cinq dés libérés.",
       "Chacun commence avec 3 vies, ou autant que vous voulez. Le dernier en jeu gagne."
     ] },
     "chancho": { "name": "Cochon", "rules": [
       "Lancez autant de fois que vous voulez en additionnant.",
       "Si vous vous arrêtez, vous notez le total du tour.",
-      "Si un 1 sort, vous perdez les points du tour.",
+      "Si un 1 sort, vous perdez les points du tour et passez le dé. Ce qui est déjà noté reste acquis.",
       "Le premier qui atteint 100 gagne."
     ] },
     "barco": { "name": "Bateau, capitaine et équipage", "rules": [
       "Trois lancers par tour.",
-      "Il faut un 6 (bateau), un 5 (capitaine) et un 4 (équipage), dans cet ordre. Bloquez-les au fur et à mesure.",
-      "Avec les trois, les deux autres dés donnent votre score. S’il vous reste des lancers, vous pouvez les relancer.",
+      "Il faut un 6 (bateau), un 5 (capitaine) et un 4 (équipage), dans cet ordre ou ensemble. Bloquez-les au fur et à mesure.",
+      "Avec les trois, les deux autres dés donnent votre score. S’il vous reste des lancers, vous pouvez relancer les deux : le dernier compte, même s’il est moins bon.",
       "S’il en manque un, le tour vaut 0.",
-      "Le plus grand total gagne."
+      "On joue 5 manches et le plus grand total gagne."
     ] },
     "alto": { "name": "Le plus haut gagne", "rules": [
       "Chacun lance une fois.",
-      "Le plus grand total gagne la manche.",
-      "En cas d’égalité, relancez pour départager."
+      "Le plus grand total gagne la manche et marque 1 point.",
+      "En cas d’égalité, relancez pour départager.",
+      "Le premier qui atteint 5 gagne."
     ] }
   }
 },
@@ -1389,43 +1425,47 @@
   "games": {
     "libre": { "name": "Punteggio libero" },
     "generala": { "name": "Generala", "rules": [
-      "Tre lanci per turno. Tra un lancio e l’altro, blocca i dadi che vuoi tenere.",
-      "Ogni turno si segna in una categoria libera. Se non è uscito nulla, se ne barra una.",
+      "Tre lanci per turno, o meno se ti basta. Tra un lancio e l’altro, blocca i dadi che vuoi tenere.",
+      "Ogni turno si segna in una categoria libera. Invece di segnare, puoi barrare quella che vuoi, anche se i dadi vanno bene per un’altra.",
       "Dall’1 al 6 si somma quel numero. Scala 20, full 30, poker 40, generala 50 e doppia generala 100.",
+      "La scala può essere 1-2-3-4-5, 2-3-4-5-6 o 3-4-5-6-1. La doppia vale solo se hai già segnato una generala.",
       "Scala, full o poker al primo lancio valgono 5 in più. Generala al primo lancio vince la partita.",
       "Altrimenti vince chi ha il totale più alto con tutto segnato."
     ] },
     "diezmil": { "name": "Diecimila", "rules": [
       "Lancia e blocca almeno un dado che dà punti. Poi continua con gli altri, oppure fermati e segna. Se tutti e sei hanno dato punti, sbloccali e continua.",
-      "Se un lancio non dà punti, perdi quelli del turno.",
+      "Se un lancio non dà punti, perdi quelli del turno e passi i dadi.",
       "L’1 vale 100 e il 5 vale 50. Tris di 1, {1000}. Un altro tris, il suo numero per 100. Ogni dado uguale in più raddoppia. Scala dall’1 al 6, {1500}.",
+      "I tris e la scala devono uscire in un solo lancio: non si formano con dadi già bloccati.",
       "Per iniziare a segnare servono 500 punti in un solo turno.",
       "Vince il primo che arriva a {10000} o li supera."
     ] },
     "mentiroso": { "name": "Bugiardo", "rules": [
-      "Lancia coperto, sbircia e passa il telefono annunciando una combinazione, vera o no, più alta della precedente.",
-      "Dalla più bassa alla più alta: coppia, doppia coppia, tris, full, poker e cinque uguali.",
-      "Chi riceve ci crede o scopre. Se scopre ed era una bugia, perde una vita chi ha mentito. Se era vero, chi ha dubitato.",
-      "Se ci crede, scopre senza mostrare, blocca quelli che tiene, lancia di nuovo coperto e annuncia qualcosa di più alto.",
+      "Lancia coperto, sbircia e passa il telefono annunciando una combinazione con il suo numero, come “poker di 4”. Può essere vera o no, ma più alta della precedente.",
+      "Dalla più bassa alla più alta: coppia, doppia coppia, tris, full, poker e cinque uguali. A parità di combinazione, vince il numero più alto; nel full conta il tris. L’1 è il più basso.",
+      "Chi riceve ci crede o scopre. Se scopre e non c’è almeno quanto annunciato, perde una vita chi ha mentito. Se c’è, o c’è di meglio, la perde chi ha dubitato.",
+      "Se ci crede, può passare i dadi così come sono, oppure scoprire senza mostrare, bloccare quelli che tiene e lanciare di nuovo coperto. Annuncia sempre qualcosa di più alto.",
+      "Chi perde la vita inizia il turno successivo, con tutti e cinque i dadi sbloccati.",
       "Ognuno inizia con 3 vite, o con quante ne scegliete. Vince l’ultimo rimasto."
     ] },
     "chancho": { "name": "Maiale", "rules": [
       "Lancia quante volte vuoi e continua a sommare.",
       "Se ti fermi, segni la somma del turno.",
-      "Se esce un 1, perdi i punti del turno.",
+      "Se esce un 1, perdi i punti del turno e passi il dado. Quello che hai già segnato resta.",
       "Vince il primo che arriva a 100."
     ] },
     "barco": { "name": "Nave, capitano e ciurma", "rules": [
       "Tre lanci per turno.",
-      "Servono un 6 (nave), un 5 (capitano) e un 4 (ciurma), in quest’ordine. Bloccali man mano che escono.",
-      "Con tutti e tre, gli altri due dadi sono il tuo punteggio. Se ti restano lanci, puoi rilanciarli.",
+      "Servono un 6 (nave), un 5 (capitano) e un 4 (ciurma), in quest’ordine o insieme. Bloccali man mano che escono.",
+      "Con tutti e tre, gli altri due dadi sono il tuo punteggio. Se ti restano lanci, puoi rilanciarli entrambi: vale l’ultimo, anche se è peggiore.",
       "Se ne manca uno, il turno vale 0.",
-      "Vince chi ha il totale più alto."
+      "Si giocano 5 turni e vince chi ha il totale più alto."
     ] },
     "alto": { "name": "Vince il più alto", "rules": [
       "Ognuno lancia una volta.",
-      "Vince il turno chi ha la somma più alta.",
-      "In caso di parità, si rilancia."
+      "Chi ha la somma più alta vince il turno e segna 1 punto.",
+      "In caso di parità, si rilancia.",
+      "Vince il primo che arriva a 5."
     ] }
   }
 },
@@ -1532,43 +1572,47 @@
   "games": {
     "libre": { "name": "Freie Punkte" },
     "generala": { "name": "Generala", "rules": [
-      "Drei Würfe pro Zug. Zwischen den Würfen frierst du die Würfel ein, die du behalten willst.",
-      "Jeder Zug wird in einer freien Kategorie eingetragen. Passt nichts, wird eine gestrichen.",
+      "Drei Würfe pro Zug, oder weniger, wenn es dir reicht. Zwischen den Würfen frierst du die Würfel ein, die du behalten willst.",
+      "Jeder Zug wird in einer freien Kategorie eingetragen. Statt einzutragen, darfst du eine beliebige streichen, auch wenn deine Würfel in eine andere passen.",
       "Bei 1 bis 6 zählt die Summe dieser Zahl. Straße 20, Full House 30, Poker (vier Gleiche) 40, Generala 50 und doppelte Generala 100.",
+      "Eine Straße kann 1-2-3-4-5, 2-3-4-5-6 oder 3-4-5-6-1 sein. Die doppelte Generala zählt nur, wenn du schon eine Generala eingetragen hast.",
       "Straße, Full House oder Poker im ersten Wurf zählen 5 mehr. Eine Generala im ersten Wurf gewinnt das Spiel.",
       "Sonst gewinnt die höchste Summe, wenn alles eingetragen ist."
     ] },
     "diezmil": { "name": "Zehntausend", "rules": [
       "Würfle und friere mindestens einen Würfel ein, der Punkte bringt. Dann würfelst du mit den übrigen weiter oder hörst auf und trägst ein. Haben alle sechs gepunktet, löse sie und mach weiter.",
-      "Bringt ein Wurf keine Punkte, verlierst du die Punkte dieses Zugs.",
+      "Bringt ein Wurf keine Punkte, verlierst du die Punkte dieses Zugs und gibst die Würfel weiter.",
       "Die 1 zählt 100 und die 5 zählt 50. Drei Einsen, {1000}. Jeder andere Dreierpasch, die Zahl mal 100. Jeder weitere gleiche Würfel verdoppelt. Straße von 1 bis 6, {1500}.",
+      "Dreierpasch und Straße müssen in einem einzigen Wurf fallen: Schon eingefrorene Würfel zählen dafür nicht.",
       "Um einzusteigen, brauchst du 500 Punkte in einem Zug.",
       "Wer zuerst {10000} erreicht oder überschreitet, gewinnt."
     ] },
     "mentiroso": { "name": "Lügenwürfeln", "rules": [
-      "Würfle verdeckt, sieh nach und gib das Handy weiter. Dabei sagst du eine höhere Kombination an als die letzte, wahr oder nicht.",
-      "Von niedrig nach hoch: Paar, zwei Paare, Dreierpasch, Full House, Viererpasch und fünf Gleiche.",
-      "Der Nächste glaubt es oder deckt auf. War es gelogen, verliert der Lügner ein Leben. War es wahr, verliert es der Zweifler.",
-      "Wer es glaubt, deckt auf, ohne die Würfel zu zeigen, friert ein, was er behält, würfelt wieder verdeckt und sagt etwas Höheres an.",
+      "Würfle verdeckt, sieh nach und gib das Handy weiter. Dabei sagst du eine Kombination mit ihrer Zahl an, etwa „Viererpasch mit 4“. Sie darf wahr sein oder nicht, muss aber höher sein als die letzte.",
+      "Von niedrig nach hoch: Paar, zwei Paare, Dreierpasch, Full House, Viererpasch und fünf Gleiche. Bei gleicher Kombination gewinnt die höhere Zahl, beim Full House zählt der Dreierpasch. Die 1 ist am niedrigsten.",
+      "Der Nächste glaubt es oder deckt auf. Liegt weniger da als angesagt, verliert der Lügner ein Leben. Liegt das Angesagte oder etwas Besseres da, verliert es der Zweifler.",
+      "Wer es glaubt, darf die Würfel so weitergeben, wie sie sind, oder deckt auf, ohne sie zu zeigen, friert ein, was er behält, und würfelt wieder verdeckt. Er sagt immer etwas Höheres an.",
+      "Wer das Leben verliert, beginnt die nächste Runde, und zwar mit allen fünf Würfeln.",
       "Alle beginnen mit 3 Leben oder so vielen, wie ihr wollt. Wer übrig bleibt, gewinnt."
     ] },
     "chancho": { "name": "Böse Eins", "rules": [
       "Würfle, so oft du willst, und zähle zusammen.",
       "Hörst du auf, trägst du die Summe des Zugs ein.",
-      "Fällt eine 1, verlierst du die Punkte dieses Zugs.",
+      "Fällt eine 1, verlierst du die Punkte dieses Zugs und gibst den Würfel weiter. Schon Eingetragenes bleibt.",
       "Wer zuerst 100 erreicht, gewinnt."
     ] },
     "barco": { "name": "Schiff, Kapitän und Mannschaft", "rules": [
       "Drei Würfe pro Zug.",
-      "Du brauchst eine 6 (Schiff), eine 5 (Kapitän) und eine 4 (Mannschaft), in dieser Reihenfolge. Friere sie ein, sobald sie fallen.",
-      "Hast du alle drei, sind die anderen beiden Würfel deine Punkte. Hast du noch Würfe übrig, darfst du sie noch einmal werfen.",
+      "Du brauchst eine 6 (Schiff), eine 5 (Kapitän) und eine 4 (Mannschaft), in dieser Reihenfolge oder zusammen. Friere sie ein, sobald sie fallen.",
+      "Hast du alle drei, sind die anderen beiden Würfel deine Punkte. Hast du noch Würfe übrig, darfst du beide noch einmal werfen: Es zählt der letzte Wurf, auch wenn er schlechter ist.",
       "Fehlt eine davon, zählt der Zug 0.",
-      "Die höchste Summe gewinnt."
+      "Gespielt werden 5 Runden, die höchste Summe gewinnt."
     ] },
     "alto": { "name": "Höchster Wurf", "rules": [
       "Alle würfeln einmal.",
-      "Die höchste Summe gewinnt die Runde.",
-      "Bei Gleichstand wird noch einmal gewürfelt."
+      "Die höchste Summe gewinnt die Runde und bringt 1 Punkt.",
+      "Bei Gleichstand wird noch einmal gewürfelt.",
+      "Wer zuerst 5 erreicht, gewinnt."
     ] }
   }
 }
